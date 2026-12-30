@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematik Adaları - 3. Sınıf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>:root{--ink:#15324A;--sea:#0E5F78;--foam:#E3F5F6;--sand:#FFE9B0;--coral:#FF6B57;--leaf:#2E9E6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--foam);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,.q,.big,.btn,.opt{font-family:'Baloo 2',Nunito,system-ui,sans-serif;line-height:1.25}
+h2{margin:.6em 0 .4em}
+#app{max-width:860px;margin:auto;padding:12px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:3px solid #2F7DD1;outline-offset:2px}
+.bar{display:flex;gap:8px;align-items:center;position:sticky;top:0;background:var(--foam);padding:6px 0;z-index:3}
+.who{flex:1;display:flex;gap:8px;align-items:center;min-width:0}.who span:last-child{display:flex;flex-direction:column;line-height:1.2;overflow:hidden;white-space:nowrap}.av{font-size:28px}small{font-size:13px;opacity:.8}
+.btn{background:var(--sea);color:#fff;border:0;border-bottom:4px solid #093e50;border-radius:14px;padding:8px 16px}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid #b7dde0;border-bottom-width:4px}
+.btn.out{background:var(--coral);border-color:#b9402f;color:#3a0b05}
+.gmail{display:flex;gap:10px;align-items:center;justify-content:center}
+.big-btn{font-size:20px;padding:12px 24px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;border:2px solid #cbe8ea}
+.narrow{max-width:460px;margin-inline:auto;display:flex;flex-direction:column;gap:10px}
+.center{text-align:center;justify-content:center;align-items:center}
+input,select{border:2px solid #9fcfd4;border-radius:12px;padding:10px;background:#fff;max-width:100%}
+.ans{width:150px;font-size:28px;text-align:center}
+.err{color:#b3261e;margin:0;min-height:1em}.note{background:var(--sand);padding:10px;border-radius:12px;margin:0;font-size:14px}
+.hero{background:linear-gradient(#0E5F78,#1d86a0);color:#fff;border-radius:28px;text-align:center;padding:28px 12px 0;border-bottom:18px solid var(--sand)}
+.hero h1{font-size:clamp(34px,9vw,64px);margin:0}.hero p{margin:0 0 8px;font-size:20px}.hero .pet{width:120px}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0}.wrap{flex-wrap:wrap}.grow{flex:1}.col{display:flex;flex-direction:column;gap:8px}
+.status{display:flex;gap:14px;align-items:center;background:var(--sand);border-radius:22px;padding:12px}.status .grow{display:flex;flex-direction:column}.status .pet{width:86px;flex:none}
+.meter{display:block;height:12px;background:#fff;border:2px solid var(--ink);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:var(--leaf)}.meter.w{flex:1;min-width:60px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}.tabs.two{grid-template-columns:1fr 1fr}.tabs.three{grid-template-columns:repeat(3,1fr)}
+.tabs button{border:2px solid #b7dde0;background:#fff;border-radius:14px;padding:8px 4px;font-size:22px;display:flex;flex-direction:column;align-items:center}.tabs span{font-size:12px;line-height:1.2}.tabs.two button,.tabs.three button{font-size:16px}
+.tabs button[aria-selected=true]{background:var(--c,var(--sea));color:#fff;border-color:var(--ink)}
+.sea{margin-top:10px;border-radius:28px;padding:8px 14px 20px;background:var(--sea) radial-gradient(#ffffff22 2px,transparent 3px) 0 0/28px 28px;color:#fff}
+.route{list-style:none;margin:0;padding:0}.route li{position:relative;padding:0 0 30px var(--x);max-width:100%}
+.route li:not(:last-child)::after{content:'';position:absolute;left:calc(var(--x)*.62 + 70px);bottom:2px;height:26px;border-left:5px dotted var(--sand)}
+.stop{display:flex;gap:12px;align-items:center;text-align:left;width:min(100%,330px);background:var(--sand);color:var(--ink);border:0;border-bottom:6px solid var(--c);border-radius:40px;padding:8px 16px 8px 8px}
+.stop span:last-child{display:flex;flex-direction:column;line-height:1.25}.stop .ico{font-size:28px;background:#fff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;flex:none}
+.stop.locked{background:#9db8c0;border-color:#5d7b85}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}
+.game,.badge{background:#fff;border:2px solid #cbe8ea;border-bottom-width:6px;border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.game span,.badge span{font-size:34px}.game em{font-style:normal;font-size:13px;color:var(--leaf)}.rate{font-style:normal;font-size:13px;align-self:flex-start;background:var(--sand);color:var(--ink);border-radius:8px;padding:0 8px}
+.game.boss{background:var(--ink);color:#fff;grid-column:1/-1}
+.badge{filter:grayscale(1);opacity:.55}.badge.got{filter:none;opacity:1;background:var(--sand);border-color:#e0b64a}
+.lesson p{font-size:20px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.pager .btn{min-width:110px}
+.dotsnav{display:flex;gap:4px;margin-top:10px}.dotsnav button{flex:1;height:14px;border:0;border-radius:8px;background:#c3e2e5}.dotsnav .seen{background:var(--leaf)}.dotsnav .on{background:var(--coral)}
+.words{margin:0;width:100%;display:grid;gap:8px}.words div{background:var(--foam);border-radius:14px;padding:8px 14px}.words dt{font-weight:800;font-size:20px}.words dd{margin:0}
+.steps{width:100%;display:grid;gap:8px;margin:0;font-size:19px}.steps li{background:var(--sand);border-radius:12px;padding:8px 12px;margin-left:8px}
+.lesson.warn{background:#fff3e8;border-color:#f3b27a}.summary{font-size:18px;margin:0}.tryq{width:100%}.visual{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0}
+.pic{max-width:100%;height:auto}.tap path,.tap circle{cursor:pointer}
+.big{font-size:32px;text-align:center}pre.big{display:inline-block;text-align:right;margin:0}.digi{background:var(--ink);color:#7CFFB2;padding:4px 20px;border-radius:12px}
+.letter{font-size:96px;line-height:1.1}
+.fr{display:inline-flex;flex-direction:column;font-size:30px;text-align:center}.fr i{font-style:normal;padding:0 10px}.fr i:first-child{border-bottom:4px solid}
+.dots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:360px;font-size:22px}.jar{border:3px solid var(--ink);border-radius:8px 8px 40px 40px;padding:14px;font-size:18px;max-width:300px}
+.grid6{display:grid;grid-template-columns:repeat(6,32px);gap:4px;font-size:24px}
+.hud{display:flex;gap:10px;align-items:center;margin-top:8px}
+.speed{height:8px;background:#eee;border-radius:5px;overflow:hidden}.speed i{display:block;height:100%;background:#FFC94A;animation:drain linear forwards}@keyframes drain{to{width:0}}
+.q{font-size:23px;white-space:pre-line;text-align:center}.say{border:0;background:none;font-size:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#fff;border:2px solid #9fcfd4;border-bottom-width:5px;border-radius:16px;padding:14px;font-size:21px;min-height:58px}
+.opt.right{background:#c9f0da;border-color:var(--leaf);opacity:1}.opt.wrong{background:#ffd5cf;border-color:var(--coral)}.opt.on,.chip.on,.chip[data-s]{background:var(--sand);border-color:#d39a12}
+.balloons .opt{border-radius:50%;min-height:120px;color:#15324A;border:0;background:#FF9C8F;animation:bob 2.4s var(--d) ease-in-out infinite alternate;max-width:150px;justify-self:center;width:100%}
+.balloons .opt:nth-child(2){background:#FFD36B}.balloons .opt:nth-child(3){background:#8FE0B5}.balloons .opt:nth-child(4){background:#9CCBFF}.balloons .opt.right{background:#2E9E6B;color:#fff}.balloons .opt.wrong{background:#aaa}
+@keyframes bob{to{transform:translateY(-12px)}}
+.claim{text-align:center;font-size:26px}
+.fb{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;padding:12px;margin-top:12px;text-align:center}.fb.yes{background:#c9f0da}.fb.no{background:#ffe0db}
+.match{display:grid;grid-template-columns:2fr 1fr;gap:10px}.match>div{display:flex;flex-direction:column;gap:8px}.match .opt{font-size:17px;flex:1}
+.built{font-size:22px;min-height:30px}ol.built.row li{list-style:none;background:var(--sand);border-radius:10px;padding:2px 12px}
+.chip{background:#fff;border:2px solid #9fcfd4;border-radius:12px;padding:8px 14px}.chip small{display:block}.emo{font-size:28px}.wide{text-align:left}
+.steppers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.stp{text-align:center;background:var(--foam);border-radius:14px;padding:8px}.stp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--sea);color:#fff;font-size:24px}.stp output{display:inline-block;width:42px;font-size:24px}
+.work{display:flex;flex-direction:column;align-items:center;gap:10px}.live{text-align:center;max-width:100%}.hint{margin:0}
+.nline{display:flex;width:100%;border-top:5px solid var(--ink);margin-top:50px}.nline button{flex:1;min-width:0;background:none;border:0;border-left:2px solid var(--ink);padding:0 0 6px;font-size:13px;height:52px;position:relative;margin-top:-28px;padding-top:30px}.nline button.on{background:var(--sand)}
+.trail{font-size:15px}
+.tank{width:120px;height:170px;border:4px solid var(--ink);border-top:0;border-radius:0 0 24px 24px;margin:auto;display:flex;align-items:flex-end;overflow:hidden}.tank i{display:block;width:100%;background:#5bbbe0}
+.money{width:64px;height:64px;border-radius:50%;border:3px solid #a87b12;background:#FFD36B}.money.note{width:86px;height:50px;border-radius:8px;background:#bfe8c9;border-color:var(--leaf)}
+.arr{font-size:18px;letter-spacing:2px;min-height:40px;margin-bottom:8px}
+.plate{width:120px;min-height:100px;border-radius:50%;border:4px solid #9fcfd4;background:#fff}.plate small{display:block}
+.machine{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:28px}.machine span,.machine em{background:var(--sand);border-radius:12px;padding:6px 16px;font-style:normal}.machine input{width:100px}
+.story{font-size:20px}
+.pair{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;padding:6px 0;border-bottom:1px solid #dceff0}
+.sw{border:0;border-radius:20px;padding:4px 14px;background:#ffd5cf;min-width:86px}.sw[aria-checked=true]{background:#b9ebcd}
+.link{background:none;border:0;text-decoration:underline;padding:0;text-align:left}
+.mirror{display:grid;gap:2px;width:min(100%,340px)}.mirror button{aspect-ratio:1;background:#fff;border:1px solid #9fcfd4;padding:0;opacity:1}.mirror .fix,.mirror .on{background:var(--sea)}.mirror .axis{border-left:4px solid var(--coral)}
+.bars{display:flex;gap:18px;align-items:flex-end;justify-content:center;min-height:165px}.bars div{display:flex;flex-direction:column;align-items:center}.bars i{display:block;width:38px;background:var(--coral)}
+.pg{border-collapse:collapse}.pg th,.pg td{border:2px solid #9fcfd4;padding:4px 10px;text-align:left}
+.list{width:100%;border-collapse:collapse}.list td,.list th{padding:8px 4px;border-bottom:1px solid #dceff0;text-align:left}.list .mine{background:var(--sand)}.scroll{overflow-x:auto}
+.stars{font-size:54px;color:#e8a90c}
+.cert{background:#fff;border:10px double #c99a1e;padding:40px 24px;text-align:center;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;z-index:9;width:max-content;max-width:92vw;text-align:center}
+.conf{position:fixed;top:-12px;width:9px;height:14px;z-index:8;animation:fall 2.2s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:600px){.bar{flex-wrap:wrap;justify-content:space-between}.who{order:-1;flex:1 0 100%}.tabs:not(.two):not(.three){grid-template-columns:repeat(3,1fr)}.route li{padding-left:calc(var(--x)*.35)}.route li::after{left:calc(var(--x)*.2 + 60px)!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.speed{display:none}}
+@media print{.bar,.btn{display:none!important}body{background:#fff}}
+</style></head><body><div id="app"></div>
+<script src="ayarlar.js"></script>
+<script>
+'use strict';
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[R(0,a.length-1)];
+const SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const BIR=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],ONL=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+function oku(n){if(n===1000)return'bin';const y=Math.floor(n/100),o=Math.floor(n/10)%10,b=n%10;return[y?(y>1?BIR[y]+' ':'')+'yüz':'',ONL[o],BIR[b]].filter(Boolean).join(' ')||'sıfır';}
+/* soru yardımcıları: N = sayı cevaplı, C = seçmeli */
+function N(q,a,e,v){const s=new Set([a]);const d=[1,-1,2,-2,10,-10,5,-5,100,-100,3];for(const x of SH(d)){if(s.size>=4)break;const c=a+x;if(c>=0&&(Math.abs(x)<=Math.max(3,a/2)))s.add(c);}let k=1;while(s.size<4)s.add(a+3+k++);return{q,a:String(a),o:SH([...s]).map(String),num:true,e,v};}
+function C(q,a,w,e,v){const o=SH([...new Set(w.map(String).filter(x=>x!==String(a)))]).slice(0,3);return{q,a:String(a),o:SH([String(a),...o]),e,v};}
+/* ---- görseller ---- */
+const svg=(w,h,b,cls='')=>`<svg class="pic ${cls}" viewBox="0 0 ${w} ${h}" width="${w}" role="img">${b}</svg>`;
+function blocks(n){const y=Math.floor(n/100),o=Math.floor(n/10)%10,b=n%10;let s='',x=2;
+ for(let i=0;i<y;i++){s+=`<rect x="${x}" y="4" width="50" height="50" fill="#2E9E6B"/>`;for(let k=1;k<10;k++)s+=`<path d="M${x+k*5} 4v50M${x} ${4+k*5}h50" stroke="#fff" stroke-width=".6"/>`;x+=56;}
+ for(let i=0;i<o;i++){s+=`<rect x="${x}" y="4" width="6" height="50" fill="#2F7DD1"/>`;for(let k=1;k<10;k++)s+=`<path d="M${x} ${4+k*5}h6" stroke="#fff" stroke-width=".6"/>`;x+=9;}
+ x+=5;for(let i=0;i<b;i++)s+=`<rect x="${x+(i%3)*9}" y="${45-Math.floor(i/3)*9}" width="7" height="7" fill="#FF6B57"/>`;x+=30;return svg(Math.max(x,60),58,s);}
+function pie(p,q){let s='';if(q===1)s=`<circle cx="50" cy="50" r="46" fill="${p?'#FF6B57':'#fff'}" stroke="#15324A" stroke-width="2"/>`;else for(let i=0;i<q;i++){const a=i/q*2*Math.PI-Math.PI/2,c=(i+1)/q*2*Math.PI-Math.PI/2;s+=`<path d="M50 50L${50+46*Math.cos(a)} ${50+46*Math.sin(a)}A46 46 0 0 1 ${50+46*Math.cos(c)} ${50+46*Math.sin(c)}Z" fill="${i<p?'#FF6B57':'#fff'}" stroke="#15324A" stroke-width="2"/>`;}return svg(100,100,s);}
+const frac=(p,q)=>`<span class="fr"><i>${p}</i><i>${q}</i></span>`;
+function clock(h,m){let s='<circle cx="70" cy="70" r="66" fill="#fff" stroke="#15324A" stroke-width="4"/>';for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${70+52*Math.sin(a)}" y="${75-52*Math.cos(a)}" text-anchor="middle" font-size="13" font-weight="700">${i}</text>`;}
+ const ha=((h%12)+m/60)*Math.PI/6,ma=m*Math.PI/30;s+=`<path d="M70 70L${70+30*Math.sin(ha)} ${70-30*Math.cos(ha)}" stroke="#15324A" stroke-width="7" stroke-linecap="round"/><path d="M70 70L${70+44*Math.sin(ma)} ${70-44*Math.cos(ma)}" stroke="#FF6B57" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="70" r="5"/>`;return svg(140,140,s);}
+const dk=(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+function poly(n,r=42,c='#FFC94A'){const p=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI-Math.PI/2+(n===4?Math.PI/4:0);p.push(`${50+r*Math.cos(a)},${50+r*Math.sin(a)}`);}return svg(100,100,`<polygon points="${p.join(' ')}" fill="${c}" stroke="#15324A" stroke-width="3"/>`);}
+const rect=(w,h)=>svg(220,130,`<rect x="40" y="20" width="${w*14}" height="${h*14}" fill="#BDE8EC" stroke="#15324A" stroke-width="3"/><text x="${40+w*7}" y="14" text-anchor="middle" font-size="13">${w} cm</text><text x="34" y="${24+h*7}" text-anchor="end" font-size="13">${h} cm</text>`);
+const ST='fill="#8FD3DA" stroke="#15324A" stroke-width="3" stroke-linejoin="round"';
+const SOLID={'küp':`<path d="M20 35h45v45h-45zM20 35l18-18h45l-18 18M83 17v45l-18 18" ${ST}/>`,
+'kare prizma':`<path d="M28 30h34v58h-34zM28 30l16-14h34l-16 14M78 16v58l-16 14" ${ST}/>`,
+'dikdörtgen prizma':`<path d="M10 45h62v30h-62zM10 45l18-18h62l-18 18M90 27v30l-18 18" ${ST}/>`,
+'üçgen prizma':`<path d="M10 80L32 40L54 80zM32 40L70 22L92 62L54 80" ${ST}/>`,
+'silindir':`<path d="M22 22v56a28 10 0 0 0 56 0v-56" ${ST}/><ellipse cx="50" cy="22" rx="28" ry="10" ${ST}/>`,
+'koni':`<path d="M50 8L20 78a30 10 0 0 0 60 0z" ${ST}/>`,
+'küre':`<circle cx="50" cy="50" r="38" ${ST}/><ellipse cx="50" cy="50" rx="38" ry="12" fill="none" stroke="#15324A" stroke-dasharray="4 4"/>`};
+const solid=k=>svg(100,100,SOLID[k]);
+const dots=(n,e='🌰')=>`<div class="dots">${Array.from({length:n},()=>`<span>${e}</span>`).join('')}</div>`;
+const AD=['Elif','Yusuf','Zeynep','Ömer','Defne','Kerem','Asya','Mert'];
+const u3=()=>R(101,999);
+const yuv=(n,k)=>Math.round(n/k)*k;
+
+/* ---- temalar ---- */
+const THEMES=[
+{id:'t1',name:'Sayılar Adası',icon:'🔢',color:'#FF6B57'},
+{id:'t2',name:'Ölçme Limanı',icon:'⏰',color:'#E8920C'},
+{id:'t3',name:'İşlem Yanardağı',icon:'🌋',color:'#C94A8C'},
+{id:'t4',name:'Şekil Ormanı',icon:'🔷',color:'#2E9E6B'},
+{id:'t5',name:'Ayna Gölü',icon:'🦋',color:'#2F7DD1'},
+{id:'t6',name:'Veri Feneri',icon:'📊',color:'#7A5AC8'}];
+
+/* L: anlatım adımları [başlık, metin, görsel]; g: soru üreteci; lab: elle yapılan görev; ord: sıralama oyunu */
+const T=[];
+const add=(th,id,name,icon,L,g,lab,ord)=>T.push({th,id,name,icon,L,g,lab,ord});
+
+add('t1','oku','Sayıları okuma ve yazma','🔤',
+[['Üç basamaklı sayılar','Önce yüzlüğü, sonra onluğu, en son birliği okuruz. 476 sayısı “dört yüz yetmiş altı” diye okunur.',blocks(476)],
+['Sıfıra dikkat','Sıfır olan basamak okunmaz. 308 “üç yüz sekiz”, 240 ise “iki yüz kırk” olur.',blocks(308)],
+['100 özel bir sayı','“Bir yüz” demeyiz, yalnızca “yüz” deriz. 113 “yüz on üç” diye okunur.',blocks(113)]],
+()=>{const n=u3(),s=String(n),w=[n+10,n-10,n+100,n-100,+(s[0]+s[2]+s[1]),+(s[2]+s[1]+s[0])].filter(x=>x>0&&x<1000&&x!==n);
+return P([()=>N(`“${oku(n)}” sayısını rakamla yaz.`,n,`${oku(n)} → ${n}`),()=>C(`${n} nasıl okunur?`,oku(n),w.map(oku),`${n}: ${oku(n)}`),()=>N('Bloklar hangi sayıyı gösteriyor?',n,`Yüzlük, onluk ve birlikleri say: ${n}`,blocks(n))])();},
+{k:'blocks'});
+
+add('t1','coz','Sayıları çözümleme','🧱',
+[['Basamaklar','Üç basamaklı sayıda birler, onlar ve yüzler basamağı vardır. 147 = 1 yüzlük + 4 onluk + 7 birlik.',blocks(147)],
+['Çözümlenmiş hâl','147 = 100 + 40 + 7. Her rakamın bulunduğu yere göre bir değeri vardır.',blocks(147)],
+['Boş basamak','402 sayısında onluk yoktur: 402 = 400 + 2.',blocks(402)]],
+()=>{const n=u3(),y=n/100|0,o=(n/10|0)%10,b=n%10,k=P([['yüzler',y,100],['onlar',o,10],['birler',b,1]]);
+return P([()=>N(`${y*100} + ${o*10} + ${b} = ?`,n,`Toplarsak ${n}`),()=>N(`${n} sayısında ${k[0]} basamağındaki rakam kaç?`,k[1],`${n}: ${y} yüzlük, ${o} onluk, ${b} birlik`),()=>N(`${n} sayısında ${k[0]} basamağındaki rakamın basamak değeri kaç?`,k[1]*k[2],`${k[1]} × ${k[2]}`),()=>N(`${y} yüzlük, ${o} onluk, ${b} birlik hangi sayıdır?`,n,`${y*100}+${o*10}+${b}`)])();},
+{k:'blocks'});
+
+add('t1','sira','Sıralama ve yuvarlama','📶',
+[['Karşılaştırma','Önce yüzlere, eşitse onlara, o da eşitse birlere bakarız. < küçüktür, > büyüktür demektir.','<div class="big">382 > 328</div>'],
+['En yakın onluk','Birler basamağı 0–4 ise aşağı, 5–9 ise yukarı yuvarlanır. 114 → 110, 116 → 120.','<div class="big">114 → 110</div>'],
+['En yakın yüzlük','Bu kez onlar basamağına bakarız. 386 → 400, 420 → 400.','<div class="big">386 → 400</div>']],
+()=>{const a=u3(),b=P([a+R(1,30),a-R(1,30),u3()]);
+return P([()=>C(`${a} ▢ ${b}  Kutuya hangisi gelir?`,a>b?'>':a<b?'<':'=',['>','<','='],`${a} ve ${b}`),()=>N(`${a} sayısını en yakın onluğa yuvarla.`,yuv(a,10),`Birler basamağı ${a%10}`),()=>N(`${a} sayısını en yakın yüzlüğe yuvarla.`,yuv(a,100),`Onlar basamağı ${(a/10|0)%10}`),()=>{const s=SH([u3(),u3(),u3(),u3()]);return C('En büyük sayı hangisi?',Math.max(...s),s,'Önce yüzler basamağını karşılaştır.');}])();},
+{k:'line'},()=>({t:'Küçükten büyüğe sırayla dokun',items:[...new Set(Array.from({length:6},u3))].sort((a,b)=>a-b)}));
+
+add('t1','ritim','Ritmik sayma','🥁',
+[['Eşit adımlar','Ritmik sayarken her adımda aynı sayıyı ekleriz. Altışar: 6, 12, 18, 24…','<div class="big">6 · 12 · 18 · 24</div>'],
+['Geriye sayma','Geriye sayarken her adımda aynı sayıyı çıkarırız. 60, 54, 48, 42…','<div class="big">60 · 54 · 48</div>'],
+['Günlük hayat','Her buketteki 6 laleyi sayarsan altışar saymış olursun.',dots(18,'🌷')]],
+()=>{const k=P([3,4,5,6,7,8,9,10,100]),ger=Math.random()<.35,st=k===100?100:k*R(1,3),s=Array.from({length:5},(_,i)=>st+i*k);if(ger)s.reverse();const h=R(1,4),a=s[h];s[h]='▢';
+return N(`${s.join(' – ')}\nBoş kutuya kaç gelmeli?`,a,`${k}’er ${ger?'geriye':'ileriye'} sayılıyor.`);},
+{k:'hop'},()=>{const k=R(3,9);return{t:`${k}’er ileri say: sayılara sırayla dokun`,items:Array.from({length:8},(_,i)=>k*(i+1))};});
+
+add('t1','tekcift','Tek ve çift sayılar','👟',
+[['İkişerli eşle','Nesneleri ikişer eşlediğinde açıkta kalan olmuyorsa sayı çifttir.',dots(8,'👟')],
+['Tek sayılar','Bir tane eşsiz kalıyorsa sayı tektir.',dots(7,'👟')],
+['Kısa yol','Birler basamağı 0, 2, 4, 6, 8 ise çift; 1, 3, 5, 7, 9 ise tektir.','<div class="big">37<u>4</u> → çift</div>']],
+()=>{const n=R(1,999);return P([()=>C(`${n} tek mi, çift mi?`,n%2?'tek':'çift',['tek','çift'],`Birler basamağı ${n%10}`),()=>{const t=P([0,1]),m=()=>2*R(5,400)+t;return C(`Hangisi ${t?'tek':'çift'} sayıdır?`,m(),[m()+1,m()+1,m()-1],'Birler basamağına bak.');},()=>{const m=R(4,15);return C(`${m} fındığı iki arkadaş eşit paylaşabilir mi?`,m%2?'Hayır, 1 fındık artar':'Evet, artan olmaz',['Hayır, 1 fındık artar','Evet, artan olmaz'],`${m} ${m%2?'tek':'çift'} sayıdır.`,dots(m));}])();},
+{k:'bins'});
+
+add('t1','tctop','Tek ve çift sayıları toplama','➕',
+[['Çift + çift','İki çift sayının toplamı çifttir: 4 + 6 = 10.','<div class="big">çift + çift = çift</div>'],
+['Tek + tek','İki tekin eşsizleri birbirine eş olur: 3 + 5 = 8.','<div class="big">tek + tek = çift</div>'],
+['Tek + çift','Bir eşsiz açıkta kalır: 3 + 4 = 7.','<div class="big">tek + çift = tek</div>']],
+()=>{const a=R(1,60),b=R(1,60),f=x=>x%2?'tek':'çift';return P([()=>C(`${a} + ${b} toplamı tek mi, çift mi? Toplamadan söyle.`,f(a+b),['tek','çift'],`${f(a)} + ${f(b)} = ${f(a+b)}`),()=>C(`${f(a)} sayı + ${f(b)} sayı = ?`,f(a+b),['tek','çift'],`Örnek: ${a} + ${b} = ${a+b}`),()=>N(`${a} + ${b} = ?`,a+b,`Sonuç ${f(a+b)}`)])();},
+null);
+
+add('t1','oruntu','Sayı ve şekil örüntüleri','🔶',
+[['Örüntü nedir?','Belli bir kurala göre tekrar eden ya da büyüyen dizilişe örüntü denir.','<div class="big">🔺🔵🔺🔵🔺</div>'],
+['Büyüyen örüntü','Her adımda aynı miktarda artıyorsa kuralı bulup sonrakini söyleyebiliriz: 3, 5, 7, 9…','<div class="big">+2 · +2 · +2</div>']],
+()=>P([()=>{const set=SH(['🔺','🔵','🟩','⭐','🟣']).slice(0,3),u=P([[0,1],[0,0,1],[0,1,2],[0,1,1]]),s=Array.from({length:8},(_,i)=>set[u[i%u.length]]);return C(`Sırada hangisi var?\n${s.slice(0,7).join(' ')} ▢`,s[7],set,'Tekrar eden grubu bul.');},
+()=>{const k=R(2,9),b=R(1,30);return N(`${b}, ${b+k}, ${b+2*k}, ${b+3*k}, ▢`,b+4*k,`Kural: +${k}`);},
+()=>{const k=R(2,5),i=R(6,9);return N(`1. adımda ${k}, 2. adımda ${2*k}, 3. adımda ${3*k} kare var. ${i}. adımda kaç kare olur?`,i*k,`${i} × ${k}`);}])(),
+null,()=>{const k=R(3,12),b=R(1,20);return{t:`Kural +${k}. Örüntüyü sırayla diz`,items:Array.from({length:6},(_,i)=>b+i*k)};});
+
+add('t1','tahmin','Nesne sayısını tahmin etme','🫙',
+[['Tahmin etmek','Tahmin, saymadan akla yatkın bir sayı söylemektir. Küçük bir grubu (örneğin 10 tane) gözünle ayır.',dots(10,'🔵')],
+['Grupla karşılaştır','Kalanların yaklaşık kaç grup olduğuna bak. 4 grup varsa yaklaşık 40 tanedir.',dots(40,'🔵')]],
+()=>{const n=R(2,8)*10+P([-2,-1,0,1,2]),t=yuv(n,10);return C('Saymadan tahmin et: Yaklaşık kaç tane var?',t,[t+30,t+50,Math.max(5,t-30),t+70,t>50?10:100],`Tam sayı: ${n}`,`<div class="dots jar">${Array.from({length:n},()=>`<span style="transform:translate(${R(-3,3)}px,${R(-3,3)}px)">🔵</span>`).join('')}</div>`);},
+null);
+
+add('t2','yarim','Bütün, yarım, çeyrek','🍕',
+[['Bütün','Parçalanmamış nesnenin tamamı bir bütündür: 1.',pie(1,1)],
+['Yarım','Bütünü 2 eş parçaya bölersek her biri yarımdır.',pie(1,2)+frac(1,2)],
+['Çeyrek','Bütünü 4 eş parçaya bölersek her biri çeyrektir. İki çeyrek bir yarım eder.',pie(1,4)+frac(1,4)]],
+()=>{const k=P([['bütün',1,1],['yarım',1,2],['çeyrek',1,4]]);return P([()=>C('Boyalı kısım neyi gösteriyor?',k[0],['bütün','yarım','çeyrek'],`${k[1]}/${k[2]}`,pie(k[1],k[2])),()=>C(`“${k[0]}” nasıl gösterilir?`,k[2]===1?'1':'1/'+k[2],['1','1/2','1/4','2/1'],'Alttaki sayı eş parça sayısıdır.'),()=>P([N('Bir bütünde kaç yarım vardır?',2,'2 eş parça'),N('Bir bütünde kaç çeyrek vardır?',4,'4 eş parça'),N('Bir yarımda kaç çeyrek vardır?',2,'İki çeyrek = yarım')])])();},
+{k:'frac',qs:[2,4]});
+
+add('t2','birim','Birim kesir ve eş parçalar','🍉',
+[['Eş parçalar','Parçaların büyüklükleri aynıysa eş parçadır. Eş olmayan parçalara kesir adı veremeyiz.',pie(0,6)],
+['Birim kesir','Eş parçalardan yalnız biri birim kesirdir: 6 eş parçadan biri 1/6.',pie(1,6)+frac(1,6)],
+['Parça arttıkça','Aynı bütün daha çok parçaya bölünürse her parça küçülür: 1/8, 1/4’ten küçüktür.',pie(1,4)+pie(1,8)]],
+()=>{const q=R(2,10);return P([()=>C('Boyalı birim kesir hangisi?','1/'+q,['1/'+(q+1),'1/'+Math.max(1,q-1),q+'/1','1/'+(q+2)],`Bütün ${q} eş parça.`,pie(1,q)),()=>N(`Bir bütünde kaç tane 1/${q} vardır?`,q,`${q} tane`),()=>{const b=q+R(1,4);return C('Hangi parça daha büyüktür?','1/'+q,['1/'+q,'1/'+b],'Parça sayısı azsa parçalar büyüktür.',pie(1,q)+pie(1,b));}])();},
+{k:'frac',qs:[3,5,6,8]},()=>{const q=SH([2,3,4,5,6,8,10]).slice(0,5).sort((a,b)=>b-a);return{t:'Birim kesirleri küçükten büyüğe diz',items:q.map(x=>'1/'+x)};});
+
+add('t2','pay','Pay ve payda','➗',
+[['Kesrin parçaları','Alttaki sayı payda: bütün kaç eş parçaya bölündü. Üstteki sayı pay: kaç parça alındı.',pie(2,3)+frac(2,3)],
+['Okunuşu','2/3 “üçte iki” diye okunur. Önce payda, sonra pay söylenir.',pie(5,8)+frac(5,8)]],
+()=>{const q=R(3,10),p=R(1,q-1),EK={3:'üçte',4:'dörtte',5:'beşte',6:'altıda',7:'yedide',8:'sekizde',9:'dokuzda',10:'onda'};
+return P([()=>C('Boyalı kısmın kesri hangisi?',p+'/'+q,[q+'/'+p,(q-p)+'/'+q,p+'/'+(q+1),(p+1)+'/'+q],`${q} parçadan ${p} tanesi boyalı.`,pie(p,q)),()=>N(`${p}/${q} kesrinde pay kaçtır?`,p,'Üstteki sayı'),()=>N(`${p}/${q} kesrinde payda kaçtır?`,q,'Alttaki sayı'),()=>C(`“${EK[q]} ${BIR[p]}” hangi kesirdir?`,p+'/'+q,[q+'/'+p,p+'/'+(q+1),(p+1)+'/'+q,(q-p)+'/'+(q+1)],'Önce payda okunur.')])();},
+{k:'frac',qs:[3,4,6,8],multi:1});
+
+add('t2','saat','Analog ve dijital saat','🕒',
+[['Akrep ve yelkovan','Kısa kol akrep saati, uzun kol yelkovan dakikayı gösterir.',clock(3,0)],
+['Dakikalar','Yelkovan her rakamda 5 dakika ilerler. 6’nın üstünde “buçuk” olur.',clock(3,30)],
+['Dijital saat','Dijital saatte ilk sayı saat, ikinci sayı dakikadır. Öğleden sonra 3, 15:00 diye de yazılır.','<div class="big digi">15:30</div>']],
+()=>{const h=R(1,12),m=R(0,11)*5;return P([()=>C('Saat kaç?',dk(h,m),[dk(h%12+1,m),dk(h,(m+15)%60),dk(h,(m+30)%60),dk(m/5||12,(h*5)%60)],'Kısa kola saat, uzun kola dakika için bak.',clock(h,m)),()=>C(`Hangisi ${dk(h,m)} saatinin öğleden sonraki yazılışıdır?`,dk((h%12)+12,m),[dk(((h+1)%12)+12,m),dk(((h+10)%12)+12,m),dk((h%12)+10,(m+5)%60)],'Saate 12 ekle.'),()=>N(`Yelkovan ${m/5||12} rakamının üstünde. Kaç dakikayı gösterir?`,m||60,`${m/5||12} × 5`)])();},
+{k:'clock'});
+
+add('t2','zaman','Zaman ölçüleri ve süre tahmini','📅',
+[['Saniye, dakika, saat','1 dakika = 60 saniye, 1 saat = 60 dakika, 1 gün = 24 saat.',clock(12,0)],
+['Hafta, ay, yıl','1 hafta = 7 gün, 1 yıl = 12 ay, yaklaşık 52 hafta ve 365 gün.','<div class="big">📅 12 ay</div>'],
+['Süre tahmini','Göz kırpmak saniyeler, diş fırçalamak dakikalar, gece uykusu saatler sürer.','<div class="big">👁️ 🪥 🛌</div>']],
+()=>P([()=>{const [b,k,c]=P([['dakika',60,'saniye'],['saat',60,'dakika'],['gün',24,'saat'],['hafta',7,'gün'],['yıl',12,'ay']]),n=b==='gün'?R(1,3):b==='hafta'||b==='yıl'?R(1,6):R(1,4);return N(`${n} ${b} kaç ${c} eder?`,n*k,`1 ${b} = ${k} ${c}`);},
+()=>{const [i,a]=P([['Göz kırpma','1 saniye'],['Diş fırçalama','2 dakika'],['Gece uykusu','9 saat'],['Teneffüs','10 dakika'],['Yaz tatili','yaklaşık 3 ay'],['Elleri yıkama','20 saniye'],['Bir ders','40 dakika']]);return C(`${i} yaklaşık ne kadar sürer?`,a,['1 saniye','20 saniye','2 dakika','9 saat','3 gün','yaklaşık 3 ay','5 yıl'],`${i}: ${a}`);}])(),
+null,()=>({t:'Kısa süreden uzun süreye diz',items:['saniye','dakika','saat','gün','hafta','ay','yıl']}));
+
+add('t2','olcu','Uzunluk ve kütle','📏',
+[['Uzunluk','1 m = 100 cm, 1 km = 1000 m. Silgiyi santimetre, sınıfı metre, şehirler arasını kilometre ile ölçeriz.','<div class="big">✏️ cm · 🚪 m · 🛣️ km</div>'],
+['Doğru ölçme','Cetvelde nesnenin ucu 0 çizgisinden başlamalıdır.',svg(220,50,'<rect x="10" y="4" width="120" height="14" rx="5" fill="#FF6B57"/><rect x="10" y="22" width="200" height="24" fill="#FFE9B0" stroke="#15324A"/>'+[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<text x="${10+i*20}" y="42" font-size="10" text-anchor="middle">${i}</text>`).join(''))],
+['Kütle','1 kg = 1000 g, 1 t = 1000 kg. Yüzüğü gram, karpuzu kilogram, yüklü kamyonu ton ile ölçeriz.','<div class="big">💍 g · 🍉 kg · 🚛 t</div>']],
+()=>P([()=>{const [n,a]=P([['Kalemin boyu','cm'],['Kapının yüksekliği','m'],['İki şehir arası yol','km'],['Bir zeytinin kütlesi','g'],['Bir çuval patatesin kütlesi','kg'],['Bir filin kütlesi','t']]);return C(`${n} hangi birimle ölçülür?`,a,['cm','m','km','g','kg','t'],`En uygunu: ${a}`);},
+()=>{const [b,k,c]=P([['m',100,'cm'],['km',1000,'m'],['kg',1000,'g'],['t',1000,'kg']]),n=b==='m'?R(2,9):1;return N(`${n} ${b} kaç ${c} eder?`,n*k,`1 ${b} = ${k} ${c}`);},
+()=>{const c=R(1,9)*100;return N(`${c} g elmanın 1 kg olması için kaç g daha gerekir?`,1000-c,`1000 − ${c}`);},()=>{const L=R(3,12);return N('Kalemin boyu kaç cm?',L,'Uç 0’da, diğer ucu okunur.',svg(260,50,`<rect x="10" y="4" width="${L*20}" height="12" rx="4" fill="#2F7DD1"/><rect x="10" y="20" width="244" height="26" fill="#FFE9B0" stroke="#15324A"/>`+Array.from({length:13},(_,i)=>`<path d="M${10+i*20} 20v8" stroke="#15324A"/><text x="${10+i*20}" y="42" font-size="10" text-anchor="middle">${i}</text>`).join('')));}])(),
+{k:'fill',unit:'g',steps:[100,500],max:2000,label:'Terazi'});
+
+add('t2','para','Paralarımız','💰',
+[['Kuruş ve lira','100 kuruş 1 liradır. Madenî paralar: 5, 10, 25, 50 kuruş ve 1 TL.','<div class="big">🪙 25 kr × 4 = 1 TL</div>'],
+['Kâğıt paralar','5, 10, 20, 50, 100 ve 200 TL kâğıt paralardır.','<div class="big">💵 5 · 10 · 20 · 50 · 100 · 200</div>'],
+['Para üstü','Ödediğin paradan fiyatı çıkarırsan para üstünü bulursun.','<div class="big">50 − 32 = 18 TL</div>']],
+()=>{const f=R(12,95),v=P([100,200]);return P([()=>N(`${AD[R(0,7)]} ${f} TL’lik kitap için ${v} TL verdi. Kaç TL üstü alır?`,v-f,`${v} − ${f}`),()=>{const [a,k]=P([[25,4],[50,2],[10,10],[5,20]]);return N(`Kaç tane ${a} kuruş 1 TL eder?`,k,`${k} × ${a} = 100`);},()=>{const a=R(1,3),b=R(1,4),c=R(1,4);return N(`${a} tane 20 TL, ${b} tane 10 TL, ${c} tane 5 TL kaç TL eder?`,20*a+10*b+5*c,`${20*a} + ${10*b} + ${5*c}`);}])();},
+{k:'money'});
+
+add('t3','topla','Toplama ve çıkarma','🧮',
+[['Alt alta toplama','Birlerden başlarız. 10 birlik olursa 1 onluk olarak yan basamağa geçer.','<pre class="big">  152\n+ 139\n-----\n  291</pre>'],
+['Çıkarma','Birler yetmiyorsa onlar basamağından 1 onluk bozarız.','<pre class="big">  342\n− 127\n-----\n  215</pre>'],
+['Sağlama','Fark + çıkan = eksilen oluyorsa çıkarma doğrudur.','<div class="big">215 + 127 = 342</div>']],
+()=>{const a=R(120,620),b=R(101,370),c=Math.min(a,b),d=Math.max(a,b)+R(1,50);return P([()=>N(`${a} + ${b} = ?`,a+b,'Birlerden başla.',blocks(a)+blocks(b)),()=>N(`${d} − ${c} = ?`,d-c,`Sağlama: ${d-c} + ${c} = ${d}`),()=>N(`▢ + ${b} = ${a+b}`,a,`${a+b} − ${b}`),()=>N(`${d} − ▢ = ${d-c}`,c,`${d} − ${d-c}`)])();},
+{k:'blocks',sum:1});
+
+add('t3','tahmin2','İşlem sonucunu tahmin etme','🎯',
+[['Önce yuvarla','Sayıları en yakın onluğa yuvarlayıp işlem yaparsak sonucu tahmin ederiz. 134 + 353 ≈ 130 + 350 = 480.','<div class="big">≈ 480</div>'],
+['Zihinden','Yüzlükleri, onlukları, birlikleri ayrı ayrı işleme al: 255 − 123 = 100 + 30 + 2.','<div class="big">132</div>']],
+()=>{const a=R(111,589),b=R(111,389),c=a+b;return P([()=>N(`${a} + ${b} işlemini en yakın onluğa yuvarlayarak tahmin et.`,yuv(a,10)+yuv(b,10),`${yuv(a,10)} + ${yuv(b,10)}`),()=>N(`${c} − ${b} işlemini en yakın onluğa yuvarlayarak tahmin et.`,yuv(c,10)-yuv(b,10),`${yuv(c,10)} − ${yuv(b,10)}`),()=>{const x=R(1,4)*100,y=R(1,9)*10;return N(`Zihinden: ${x} + ${y} = ?`,x+y,'Basamakları birleştir.');}])();},
+{k:'line'});
+
+add('t3','carp','Çarpma işlemi','✖️',
+[['Tekrarlı toplama','12 + 12 + 12 kısaca 3 × 12 = 36 diye yazılır.','<div class="big">3 × 12 = 36</div>'],
+['Sıralar ve sütunlar','4 sırada 6’şar nesne varsa 4 × 6 = 24 nesne vardır.',`<div class="grid6">${'<span>🍓</span>'.repeat(24)}</div>`],
+['10 ve 100 ile','10 ile çarparken sayının sağına bir, 100 ile çarparken iki sıfır gelir.','<div class="big">7 × 100 = 700</div>']],
+()=>{const a=R(2,9),b=R(2,10);return P([()=>N(`${a} × ${b} = ?`,a*b,`${a} tane ${b}`),()=>N(`${a} × ▢ = ${a*b}`,b,`${a*b} ÷ ${a}`),()=>{const x=R(12,48),y=R(2,Math.min(9,Math.floor(999/x)));return N(`${x} × ${y} = ?`,x*y,`${(x/10|0)*10}×${y} + ${x%10}×${y}`);},()=>N(`Her pakette ${b} kalem var. ${a} pakette kaç kalem olur?`,a*b,`${a} × ${b}`),()=>{const k=P([10,100]),x=R(2,9);return N(`${x} × ${k} = ?`,x*k,'Sıfırları ekle.');}])();},
+{k:'array'});
+
+add('t3','bol','Bölme işlemi','🍪',
+[['Eşit paylaştırma','48 cevizi 6 arkadaşa eşit dağıtırsak her biri 8 ceviz alır: 48 ÷ 6 = 8.',dots(24,'🌰')],
+['Çarpmanın tersi','8 × 6 = 48 olduğundan 48 ÷ 6 = 8’dir.','<div class="big">bölünen ÷ bölen = bölüm</div>'],
+['Kalan','13’ü 4’e bölersek bölüm 3, kalan 1 olur. Kalan bölenden küçüktür.','<div class="big">13 = 4 × 3 + 1</div>']],
+()=>{const a=R(2,9),b=R(2,10),n=a*b,r=R(1,a-1);return P([()=>N(`${n} ÷ ${a} = ?`,b,`${a} × ${b} = ${n}`),()=>N(`${n} cevizi ${a} arkadaş eşit paylaşırsa her birine kaç ceviz düşer?`,b,`${n} ÷ ${a}`),()=>N(`${n+r} ÷ ${a} işleminde kalan kaçtır?`,r,`${a} × ${b} = ${n}, artan ${r}`),()=>N(`▢ ÷ ${a} = ${b}`,n,`${a} × ${b}`)])();},
+{k:'share'});
+
+add('t3','yonerge','Dört işlemi yorumlama','🧭',
+[['Sözcükler ipucu verir','“Fazlası, toplamı” toplama; “eksiği, farkı” çıkarma; “katı” çarpma; “eşit paylaştırma” bölmedir.','<div class="big">+ − × ÷</div>'],
+['Adım adım','Yönergeleri sırayla uygula. Her adımın sonucu sonraki adıma girer.','<div class="big">5 → ×3 → +4 = 19</div>']],
+()=>{const a=R(3,9),b=R(2,6),c=R(2,20);return P([()=>N(`${a} sayısının ${b} katının ${c} fazlası kaçtır?`,a*b+c,`${a}×${b}=${a*b}, +${c}`),()=>N(`${a*b} sayısını ${b}’e böl, sonucu ${c} ile topla.`,a+c,`${a} + ${c}`),()=>{const x=R(40,200);return N(`${x} sayısının ${c} eksiğinin 2 katı kaçtır?`,(x-c)*2,`(${x}−${c})×2`);},()=>{const [w,a2]=P([['katı','×'],['fazlası','+'],['eksiği','−'],['eşit paylaşımı','÷'],['toplamı','+'],['farkı','−']]);return C(`“${w}” hangi işlemi anlatır?`,a2,['+','−','×','÷'],`${w}: ${a2}`);}])();},
+{k:'machine'});
+
+function problem(){const n=P(AD),a=R(120,500),b=R(15,200),k=R(3,9),m=R(3,9);return P([
+{t:`${n} cumartesi ${a} m koştu. Pazar günü ${b} m daha fazla koştu. Pazar günü kaç m koştu?`,op:'+',a:a+b,s:`${a} + ${b}`},
+{t:`${n} ${a+b} sayfalık kitabın ${b} sayfasını okudu. Kaç sayfa kaldı?`,op:'−',a,s:`${a+b} − ${b}`},
+{t:`Her kolide ${k*3} şişe su var. ${m} kolide kaç şişe su olur?`,op:'×',a:k*3*m,s:`${k*3} × ${m}`},
+{t:`Terzi ${k*m} m kumaşı ${k} eş parçaya ayırdı. Bir parça kaç m olur?`,op:'÷',a:m,s:`${k*m} ÷ ${k}`}]);}
+add('t3','prob','Problem çözme','🕵️',
+[['1. Anla','Verilenler neler? İstenen ne?','<div class="big">🔍</div>'],['2. Planla','Hangi işlem gerekiyor?','<div class="big">+ − × ÷</div>'],['3. Uygula ve kontrol et','İşlemi yap, sonucun mantıklı olup olmadığına bak.','<div class="big">✅</div>']],
+()=>{const p=problem();return P([()=>N(p.t,p.a,`${p.s} = ${p.a}`),()=>C(`Hangi işlem gerekir?\n${p.t}`,p.op,['+','−','×','÷'],p.s),()=>{const a=R(3,6),b=R(10,25),v=R(150,200);return N(`${a} paket defterin her biri ${b} TL. ${v} TL veren kişi kaç TL üstü alır?`,v-a*b,`${a}×${b}=${a*b}, ${v}−${a*b}`);}])();},
+{k:'detective'});
+
+add('t3','kur','Problem kurma','✍️',
+[['İşlemden hikâyeye','Verilen bir işleme uygun olay düşün. 92 ÷ 4 için: “92 m kumaş 4 eş parçaya ayrılıyor.”','<div class="big">92 ÷ 4</div>'],['Soru cümlesi','İyi bir problemde bilgiler ve sonunda bir soru bulunur.','<div class="big">❓</div>']],
+()=>{const k=R(3,6),m=R(4,9),a=R(30,90),b=R(10,25),I=[['+',`${a} + ${b}`,`${a} bilyem vardı, ${b} bilye daha aldım. Kaç bilyem oldu?`],['−',`${a} − ${b}`,`${a} bilyemin ${b} tanesini verdim. Kaç bilyem kaldı?`],['×',`${k} × ${m}`,`${k} tabağın her birinde ${m} erik var. Toplam kaç erik var?`],['÷',`${k*m} ÷ ${k}`,`${k*m} eriği ${k} tabağa eşit koydum. Bir tabakta kaç erik var?`]],x=P(I);return C(`Hangi problem ${x[1]} işlemiyle çözülür?`,x[2],I.map(y=>y[2]),'Olayda ne yapıldığına bak.');},
+{k:'story'});
+
+add('t3','esit','Dört işlemde eşitlik','⚖️',
+[['Eşittir bir terazidir','= işaretinin iki yanı aynı değerdedir: 8 + 4 = 6 + 6.','<div class="big">⚖️ 8 + 4 = 6 + 6</div>'],['Yer değiştirme','Toplama ve çarpmada sayıların yeri değişse de sonuç değişmez.','<div class="big">65 × 2 = 2 × 65</div>']],
+()=>{const a=R(5,40),b=R(5,40),c=R(1,a+b-1),x=R(2,9),y=R(2,9);return P([()=>N(`${a} + ${b} = ${c} + ▢`,a+b-c,`İki taraf ${a+b}`),()=>N(`${x} × ${y} = ▢ × ${x}`,y,'Yer değiştirme'),()=>N(`${x*y} ÷ ${x} = ▢ − ${a}`,y+a,`Sol taraf ${y}`),()=>N(`(${a} + ${b}) + 1 = ${a} + (${b} + ▢)`,1,'Gruplama sonucu değiştirmez.')])();},
+{k:'balance'});
+
+const SN=Object.keys(SOLID);
+const OBJ=[['zar','küp'],['futbol topu','küre'],['konserve kutusu','silindir'],['kibrit kutusu','dikdörtgen prizma'],['dondurma külahı','koni'],['çadır','üçgen prizma'],['ayakkabı kutusu','dikdörtgen prizma'],['pil','silindir']];
+add('t4','cisim','Geometrik cisimler','🧊',
+SN.map(k=>[k[0].toLocaleUpperCase('tr')+k.slice(1),{'küp':'6 yüzü de eş karedir; 8 köşe, 12 ayrıtı vardır.','kare prizma':'İki yüzü kare, diğer dört yüzü dikdörtgendir.','dikdörtgen prizma':'6 yüzü, 8 köşesi, 12 ayrıtı vardır.','üçgen prizma':'2 üçgen, 3 dikdörtgen yüzü; 6 köşe, 9 ayrıtı vardır.','silindir':'İki daire yüzü vardır; köşesi yoktur, yuvarlanabilir.','koni':'Bir daire tabanı ve bir tepe noktası vardır.','küre':'Her yönden yuvarlaktır; köşesi ve ayrıtı yoktur.'}[k],solid(k)]),
+()=>{const k=P(SN),o=P(OBJ),[n,f,c,e]=P([['küp',6,8,12],['dikdörtgen prizma',6,8,12],['üçgen prizma',5,6,9],['kare prizma',6,8,12]]),w=P([['yüz',f],['köşe',c],['ayrıt',e]]);const EK={'yüz':'yüzü','köşe':'köşesi','ayrıt':'ayrıtı'};return P([()=>C('Bu cismin adı nedir?',k,SN,k,solid(k)),()=>C(`${o[0][0].toLocaleUpperCase("tr")+o[0].slice(1)} hangi cisme benzer?`,o[1],SN,o[1],solid(o[1])),()=>N(`Bir ${n} cisminin kaç ${EK[w[0]]} vardır?`,w[1],n,solid(n))])();},
+{k:'sort'});
+
+const GN={3:'üçgen',4:'dörtgen',5:'beşgen',6:'altıgen',8:'sekizgen'};
+add('t4','sekil','Şekilleri sınıflandırma','🔺',
+[3,4,5,6,8].map(n=>[GN[n][0].toLocaleUpperCase('tr')+GN[n].slice(1),`${n} kenarı ve ${n} köşesi vardır.`,poly(n)]),
+()=>{const n=P([3,4,5,6,8]);return P([()=>C('Bu şekil hangisi?',GN[n],Object.values(GN),`${n} kenarlı`,poly(n)),()=>N(`Bir ${GN[n]} kaç köşelidir?`,n,`${n} kenar, ${n} köşe`),()=>{const m=P([3,4,5,6,8].filter(x=>x!==n));return N(`Bir ${GN[n]} ile bir ${GN[m]}in toplam kaç kenarı var?`,n+m,`${n} + ${m}`,poly(n)+poly(m));}])();},
+{k:'geo'},()=>({t:'Kenar sayısı azdan çoğa diz',items:Object.values(GN)}));
+
+add('t4','ciz','Şekil ve cisim çizme','✏️',
+[['Noktalı kâğıt','Köşeleri noktalara koy, noktaları cetvelle birleştir. İlk noktaya dönünce şekil kapanır.',poly(4)],['Cisim çizimi','Küp çizmek için iki kare çiz, köşelerini birleştir.',solid('küp')]],
+()=>{const n=P([3,4,5,6,8]);return P([()=>N(`${GN[n]} çizmek için kaç köşe noktası işaretlersin?`,n,`${n} köşe`),()=>C('Kare çizerken hangisi doğrudur?','4 kenarı da eşit olmalı',['Yalnız 2 kenarı eşit olmalı','Kenarları eğri olmalı','3 köşesi olmalı'],'Karenin kenarları eştir.'),()=>{const [s,a]=P([['silindir','daire'],['koni','daire'],['küp','kare'],['üçgen prizma','üçgen']]);return C(`${s} çizerken hangi şekli de çizersin?`,a,['daire','kare','üçgen','altıgen'],`${s} yüzü: ${a}`,solid(s));}])();},
+{k:'geo'});
+
+add('t4','cevre','Çevre uzunluğu','🚶',
+[['Çevre nedir?','Bir şeklin bütün kenar uzunluklarının toplamıdır.',rect(8,5)],['Tahmin','Karış, adım, kulaç gibi standart olmayan ölçülerle önce tahmin edebiliriz.','<div class="big">✋ 👣</div>'],['Kare','Karenin 4 kenarı eşittir: çevre = 4 × bir kenar.',rect(6,6)]],
+()=>{const w=R(3,10),h=R(2,6),a=R(3,25);return P([()=>N('Dikdörtgenin çevresi kaç cm?',2*(w+h),`${w}+${h}+${w}+${h}`,rect(w,h)),()=>N(`Bir kenarı ${a} cm olan karenin çevresi kaç cm?`,4*a,`4 × ${a}`),()=>N(`Çevresi ${4*a} cm olan karenin bir kenarı kaç cm?`,a,`${4*a} ÷ 4`),()=>N(`Kenarları ${a}, ${a+2} ve ${a+3} cm olan üçgenin çevresi kaç cm?`,3*a+5,'Kenarları topla.')])();},
+{k:'peri'});
+
+add('t4','sivi','Sıvı miktarı','🥛',
+[['Sıvı ölçme','Süt, su, meyve suyu sıvıdır. Miktarını litre (L) ile ölçeriz.','<div class="big">🥛 1 L</div>'],['Yarım ve çeyrek','2 yarım litre ya da 4 çeyrek litre 1 litre eder.',pie(1,2)+pie(1,4)],['Tahmin','1 litre yaklaşık 5 su bardağıdır.','<div class="big">🥤🥤🥤🥤🥤</div>']],
+()=>{const n=R(2,9);return P([()=>N(`${n} litre süt, yarım litrelik kaç şişeye dolar?`,2*n,`${n} × 2`),()=>N(`1 litre 5 bardak ise ${n} litre kaç bardaktır?`,5*n,`${n} × 5`),()=>{const [o,a]=P([['Bir su bardağı','1 litreden az'],['Bir küvet','1 litreden çok'],['Bir çay kaşığı','1 litreden az'],['Bir damacana','1 litreden çok']]);return C(`${o} dolusu su:`,a,['1 litreden az','1 litreden çok'],a);},()=>{const a=R(12,40),b=R(5,11);return N(`${a} L suyun ${b} litresi kullanıldı. Kaç litre kaldı?`,a-b,`${a} − ${b}`);}])();},
+{k:'fill',unit:'mL',steps:[250,500],max:3000,label:'Sürahi'});
+
+const SYM=[['kare',4,poly(4)],['dikdörtgen',2,svg(100,100,'<rect x="10" y="30" width="80" height="40" fill="#FFC94A" stroke="#15324A" stroke-width="3"/>')],['eşkenar üçgen',3,poly(3)],['düzgün beşgen',5,poly(5)],['düzgün altıgen',6,poly(6)]];
+const LET=[['A',1],['B',1],['H',1],['O',1],['M',1],['E',1],['T',1],['F',0],['G',0],['R',0],['P',0],['S',0],['L',0],['J',0]];
+add('t5','simdog','Simetri doğrusu','🪞',
+[['Katla ve gör','Bir şekli bir çizgiden katladığında iki yarı tam üst üste geliyorsa o çizgi simetri doğrusudur.','<div class="big">🦋</div>'],['Kare','Karenin 4 simetri doğrusu vardır: yatay, dikey ve iki köşegen.',poly(4)],['Daire','Dairenin sonsuz sayıda simetri doğrusu vardır.',pie(0,1)]],
+()=>P([()=>{const [n,k,v]=P(SYM);return N(`${n} şeklinin kaç simetri doğrusu vardır?`,k,`${k} tane`,v);},()=>{const [l,k]=P(LET);return C('Bu harfin simetri doğrusu var mı?',k?'Var':'Yok',['Var','Yok'],l,`<div class="letter">${l}</div>`);}])(),
+{k:'mirror'});
+
+add('t5','simtam','Simetrik şekli tamamlama','🧩',
+[['Ayna kuralı','Her noktanın karşı taraftaki eşi, simetri doğrusuna aynı uzaklıktadır.','<div class="big">◧ | ◨</div>'],['Kareleri say','Doğrudan 2 kare solda olan nokta, doğrudan 2 kare sağda olur.','<div class="big">← 2 | 2 →</div>']],
+()=>{const d=R(1,9),s=R(1,9),r=R(1,9);return P([()=>N(`Bir nokta simetri doğrusunun ${d} kare solunda. Eşi doğrunun kaç kare sağındadır?`,d,'Uzaklık aynıdır.'),()=>N(`Bir noktanın simetriği ile arası ${2*d} kare. Nokta doğruya kaç kare uzaktadır?`,d,`${2*d} ÷ 2`),()=>N(`Simetrik şeklin sol yarısı ${s+r} kareden oluşuyor. Tamamı kaç karedir?`,2*(s+r),'İki yarı eştir.')])();},
+{k:'mirror',hard:1});
+
+add('t5','simolus','Simetrik şekil oluşturma','🎨',
+[['Kendi desenin','Kâğıdı ikiye katla, boya damlat, kapat ve aç. İki yarı simetrik olur.','<div class="big">🎨🦋</div>'],['Doğada simetri','Kelebek, yaprak ve insan yüzü yaklaşık olarak simetriktir.','<div class="big">🍁 🦋 🙂</div>']],
+()=>{const [a,y]=P([['🦋 kelebek',1],['🍁 çınar yaprağı',1],['❤️ kalp',1],['⭐ yıldız',1],['✋ tek el',0],['🚩 bayrak direği ve flaması',0],['🔑 anahtar',0]]);return C(`${a}: yaklaşık simetrik mi?`,y?'Simetrik':'Simetrik değil',['Simetrik','Simetrik değil'],'Ortadan katladığını düşün.',`<div class="letter">${a.split(' ')[0]}</div>`);},
+{k:'mirror',hard:1,v:1});
+
+add('t6','veri','Veriyle çalışma','📊',
+[['Araştırma sorusu','Cevabı için veri toplamamız gereken sorudur: “Sınıfımız en çok hangi meyveyi seviyor?”','<div class="big">❓ → 📋</div>'],['Çetele ve sıklık','Her cevap için bir çizgi çekeriz. Beşincisi dördünün üstünden geçer.','<div class="big">卌 || = 7</div>'],['Grafik ve karar','Grafiğe bakıp karar veririz: En çok elma sevildiyse sınıfa elma alınır.','<div class="big">🍎🍎🍎🍎<br>🍌🍌</div>']],
+()=>{const F=['🍎 Elma','🍌 Muz','🍓 Çilek'],v=SH([2,3,4,5,6,7,8,9]).slice(0,3),g=`<table class="pg">${F.map((f,i)=>`<tr><th>${f}</th><td>${'●'.repeat(v[i])}</td></tr>`).join('')}</table>`,i=R(0,2),j=(i+1)%3;
+return P([()=>N(`Kaç kişi ${F[i].slice(3)} seçti?`,v[i],'Noktaları say.',g),()=>N('Ankete toplam kaç kişi katıldı?',v[0]+v[1]+v[2],v.join(' + '),g),()=>C('En çok hangisi seçildi?',F[v.indexOf(Math.max(...v))],F,'En uzun sıra',g),()=>N(`${F[i].slice(3)} ile ${F[j].slice(3)} arasındaki fark kaç?`,Math.abs(v[i]-v[j]),`${Math.max(v[i],v[j])} − ${Math.min(v[i],v[j])}`,g),()=>C('Hangisi bir araştırma sorusudur?','Arkadaşlarım hangi evcil hayvanları besliyor?',['Bir hafta kaç gündür?','Bir düzine kaç tanedir?','2 + 2 kaç eder?'],'Veri toplamak gerekir.')])();},
+{k:'chart'});
+
+'use strict';
+/* konu başına: kelimeler, adım adım örnek [soru, adımlar], sık yapılan hata, günlük hayat */
+const E={
+oku:{k:[['Basamak','Rakamın sayıdaki yeri'],['Rakam','0’dan 9’a kadar olan işaretler']],ex:['“Beş yüz dokuz” sayısını rakamla yazalım.',['Yüzler: “beş yüz” → 5','Onlar: onluk söylenmedi → 0','Birler: “dokuz” → 9','Sonuç: 509']],d:'“Beş yüz dokuz” 59 diye yazılmaz. Söylenmeyen onlar basamağına 0 koymalıyız.',g:'Kapı numaralarını, kitap sayfalarını ve otobüs numaralarını okurken kullanırız.'},
+coz:{k:[['Basamak değeri','Rakamın bulunduğu yere göre aldığı değer'],['Çözümleme','Sayıyı basamak değerlerine ayırma']],ex:['638 sayısını çözümleyelim.',['6 yüzler basamağında → 600','3 onlar basamağında → 30','8 birler basamağında → 8','638 = 600 + 30 + 8']],d:'638’de 3 rakamının basamak değeri 3 değil, 30’dur.',g:'Parayla ödeme yaparken 638 TL’yi 6 yüzlük, 3 onluk ve 8 birlik gibi düşünebiliriz.'},
+sira:{k:[['Yuvarlama','Sayıyı en yakın onluk ya da yüzlüğe götürme'],['Sembol','< küçüktür, > büyüktür']],ex:['457, 475 ve 447 sayılarını küçükten büyüğe sıralayalım.',['Yüzler eşit: hepsi 4','Onlara bakalım: 5, 7, 4','En küçük onluk 4 → 447, sonra 457, sonra 475','447 < 457 < 475']],d:'Sayıları karşılaştırırken birlerden değil, en büyük basamak olan yüzlerden başlarız.',g:'Yarışta puanları sıralarken ya da fiyatları karşılaştırırken kullanırız.'},
+ritim:{k:[['Ritmik sayma','Eşit aralıklarla sayma']],ex:['7’şer sayarken 35’ten sonraki üç sayıyı bulalım.',['35 + 7 = 42','42 + 7 = 49','49 + 7 = 56','Cevap: 42, 49, 56']],d:'Geriye sayarken eklemeyiz, çıkarırız: 56, 49, 42.',g:'Çoraplar ikişer, parmaklar beşer, yumurta kolileri onar sayılabilir. Ritmik sayma çarpmaya da hazırlar.'},
+tekcift:{k:[['Çift sayı','İkişer eşlenince artanı olmayan'],['Tek sayı','Bir tanesi eşsiz kalan']],ex:['583 tek mi, çift mi?',['Yalnız birler basamağına bakarız','Birler basamağı 3','3 tek rakamdır','583 tek sayıdır']],d:'Yüzler basamağının çift olması sayıyı çift yapmaz. 801 tek sayıdır.',g:'Bazı sokaklarda bir tarafta tek, karşı tarafta çift kapı numaraları bulunur.'},
+tctop:{k:[['Toplam','Toplama işleminin sonucu']],ex:['27 + 35 toplamı tek mi, çift mi?',['27 tektir','35 tektir','Tek + tek = çift','Kontrol: 27 + 35 = 62, çift']],d:'“Tek + tek = tek” sanılabilir. İki eşsiz bir araya gelince eş olur ve sonuç çifttir.',g:'Sınıfı ikişerli eşleştirirken iki grubun toplamında açıkta kalan olup olmayacağını önceden bilebiliriz.'},
+oruntu:{k:[['Kural','Örüntünün nasıl ilerlediği'],['Adım','Örüntüdeki her bir sıra']],ex:['4, 9, 14, 19, … örüntüsünde sıradaki sayı kaçtır?',['9 − 4 = 5','14 − 9 = 5','Kural: her adımda 5 ekleniyor','19 + 5 = 24']],d:'Kuralı yalnız ilk iki sayıdan çıkarma; başka adımlarda da doğru mu diye bak.',g:'Halı desenleri, kilim motifleri ve haftanın günleri birer örüntüdür.'},
+tahmin:{k:[['Tahmin','Saymadan akla yatkın sayı söyleme'],['Referans grup','Karşılaştırmak için seçtiğin küçük grup']],ex:['Kavanozdaki bilyeleri tahmin edelim.',['Alt sırada yaklaşık 10 bilye var','Üst üste yaklaşık 6 sıra görünüyor','6 tane 10, yaklaşık 60','Sonra sayıp tahminimizle karşılaştırırız']],d:'Tahmin tam sayı olmak zorunda değildir. Yakın olması yeterlidir.',g:'Bir salondaki sandalyeleri ya da ağaçtaki elmaları tahmin edebiliriz.'},
+yarim:{k:[['Bütün','Nesnenin tamamı'],['Yarım','2 eş parçadan biri'],['Çeyrek','4 eş parçadan biri']],ex:['Bir ekmek 4 eş parçaya bölündü, 2’si yendi. Ne kadarı yendi?',['Her parça bir çeyrektir','2 çeyrek yendi','İki çeyrek bir yarım eder','Ekmeğin yarısı yendi']],d:'Parçalar eşit değilse “yarım” ya da “çeyrek” diyemeyiz.',g:'“Yarım ekmek”, “çeyrek saat”, “bir bütün karpuz” sözlerinde kullanırız.'},
+birim:{k:[['Birim kesir','Eş parçalardan yalnız biri'],['Eş parça','Büyüklükleri aynı parça']],ex:['1/3 mü büyük, 1/5 mi?',['İki bütün aynı büyüklükte olsun','Biri 3, öteki 5 eş parçaya bölünsün','3 kişi paylaşınca pay daha büyük olur','1/3 > 1/5']],d:'5, 3’ten büyüktür ama 1/5, 1/3’ten küçüktür.',g:'Pizzayı arkadaş sayısı kadar eş dilime ayırırken birim kesir kullanırız.'},
+pay:{k:[['Pay','Alınan parça sayısı'],['Payda','Toplam eş parça sayısı'],['Kesir çizgisi','Pay ile paydayı ayıran çizgi']],ex:['8 eş dilimlik pastanın 3 dilimi yendi.',['Toplam dilim: 8 → payda','Yenen dilim: 3 → pay','Kesir: 3/8','Okunuşu: sekizde üç']],d:'Payda, boyanmayan parça sayısı değil, bütün parçaların sayısıdır.',g:'Tarifteki ölçülerde ve bir şeyi paylaşırken kesir kullanırız.'},
+saat:{k:[['Akrep','Saati gösteren kısa kol'],['Yelkovan','Dakikayı gösteren uzun kol']],ex:['Akrep 4’ü biraz geçmiş, yelkovan 3’ün üstünde. Saat kaç?',['Kısa kol 4’ü geçmiş → saat 4','Uzun kol 3’te → 3 × 5 = 15 dakika','Saat 04:15','Öğleden sonraysa 16:15']],d:'Yelkovan 3’ü gösterince “3 dakika” değil, 15 dakikadır.',g:'Okul saatini, otobüs vaktini ve uyku saatini takip ederiz.'},
+zaman:{k:[['Süre','Bir işin başlayıp bitmesine kadar geçen zaman']],ex:['3 hafta kaç gün eder?',['1 hafta 7 gündür','3 hafta: 7 + 7 + 7','3 × 7 = 21','21 gün']],d:'1 saat 100 dakika değil, 60 dakikadır.',g:'Tatile kaç gün kaldığını, yemeğin ne kadar pişeceğini hesaplarız.'},
+olcu:{k:[['Metre (m)','Uzunluk birimi'],['Kilogram (kg)','Kütle birimi'],['Ton (t)','Çok ağır yükler için 1000 kg']],ex:['2 m 35 cm kaç santimetredir?',['1 m = 100 cm','2 m = 200 cm','200 + 35 = 235','235 cm']],d:'Cetvelde ölçmeye kenardan ya da 1’den değil, 0 çizgisinden başlanır.',g:'Boyumuzu cm, aldığımız meyveyi kg, yol uzaklığını km ile söyleriz.'},
+para:{k:[['Lira (TL)','Para birimimiz'],['Kuruş (kr.)','Liranın yüzde biri'],['Para üstü','Fazla ödenen paranın geri verilmesi']],ex:['37 TL’lik alışveriş için 50 TL verdik.',['Verdiğimiz: 50 TL','Fiyat: 37 TL','50 − 37 = 13','Para üstü 13 TL: 10 TL + 1 TL + 1 TL + 1 TL']],d:'75 kuruş ile 50 kuruş toplanınca 125 kuruş, yani 1 TL 25 kuruş eder.',g:'Kantinde ve markette ödeme yaparken, kumbarada biriktirirken kullanırız.'},
+topla:{k:[['Toplanan','Toplanan sayılardan her biri'],['Eksilen','Kendisinden çıkarılan sayı'],['Fark','Çıkarmanın sonucu']],ex:['268 + 157 işlemini yapalım.',['Birler: 8 + 7 = 15 → 5 yaz, 1 onluk elde','Onlar: 6 + 5 + 1 = 12 → 2 yaz, 1 yüzlük elde','Yüzler: 2 + 1 + 1 = 4','Toplam: 425']],d:'Elde kalan 1’i yan basamağa eklemeyi unutma.',g:'Kütüphanedeki kitapları toplarken ya da kalan paramızı bulurken kullanırız.'},
+tahmin2:{k:[['Tahminî sonuç','Yuvarlayarak bulunan yaklaşık sonuç']],ex:['297 + 512 yaklaşık kaçtır?',['297 → en yakın onluk 300','512 → en yakın onluk 510','300 + 510 = 810','Gerçek sonuç 809, tahminimiz çok yakın']],d:'Tahmin yaparken önce işlemi yapıp sonra yuvarlama; önce sayıları yuvarla.',g:'Kasaya gitmeden önce paramızın yetip yetmeyeceğini tahmin ederiz.'},
+carp:{k:[['Çarpan','Çarpılan sayılardan her biri'],['Çarpım','Çarpmanın sonucu']],ex:['24 × 3 işlemini yapalım.',['24 = 20 + 4','20 × 3 = 60','4 × 3 = 12','60 + 12 = 72']],d:'0 ile çarpım 0’dır; 1 ile çarpım sayının kendisidir.',g:'Koli koli yumurtaları ya da sıra sıra sandalyeleri hızlıca sayarız.'},
+bol:{k:[['Bölünen','Paylaştırılan sayı'],['Bölen','Kaça paylaştırıldığı'],['Bölüm','Her birine düşen'],['Kalan','Artan']],ex:['29 kalemi 4 kutuya eşit koyalım.',['4 × 7 = 28, 29’u geçmiyor','Her kutuya 7 kalem','29 − 28 = 1 kalem artar','29 ÷ 4 = 7, kalan 1']],d:'Kalan, bölenden küçük olmalıdır. Kalan bölenden büyükse bir tane daha dağıtılabilir.',g:'Meyveleri tabaklara, öğrencileri takımlara paylaştırırken kullanırız.'},
+yonerge:{k:[['Katı','Çarpma'],['Yarısı','2’ye bölme']],ex:['6’nın 4 katının 9 eksiği kaçtır?',['Önce katını bul: 6 × 4 = 24','Sonra eksilt: 24 − 9','24 − 9 = 15','Sonuç: 15']],d:'“3 katı” ile “3 fazlası” farklıdır: 5’in 3 katı 15, 3 fazlası 8’dir.',g:'Yemek tarifi, oyun kuralı ve yol tarifi de sırayla uygulanan yönergelerdir.'},
+prob:{k:[['Verilen','Problemde bildiklerimiz'],['İstenen','Bulmamız gereken']],ex:['4 kutuda 12’şer boya var. 9’u kullanıldı. Kaç boya kaldı?',['Verilen: 4 kutu, 12’şer boya, 9 kullanılan','İstenen: kalan boya','4 × 12 = 48','48 − 9 = 39 boya']],d:'İlk bulduğun sayı her zaman cevap değildir. İki adımlı problemlerde soruyu yeniden oku.',g:'Alışveriş yaparken, gezi planlarken problem çözeriz.'},
+kur:{k:[['Problem','Bilgi verip soru soran kısa olay']],ex:['36 ÷ 4 için problem kuralım.',['Bir olay seç: cevizleri paylaşmak','Bilgileri yaz: 36 ceviz, 4 çocuk','Soruyu sor: Her çocuğa kaç ceviz düşer?','Çöz: 36 ÷ 4 = 9']],d:'Soru cümlesi olmayan bir hikâye problem sayılmaz.',g:'Günlük olaylardan kendi problemlerini kurup arkadaşına sorabilirsin.'},
+esit:{k:[['Eşitlik','İki tarafın değerinin aynı olması']],ex:['9 + 7 = ▢ + 10 eşitliğinde kutuya kaç gelir?',['Sol taraf: 9 + 7 = 16','Sağ taraf da 16 olmalı','▢ + 10 = 16','▢ = 6']],d:'= işareti “sonuç buraya yazılır” demek değildir; iki taraf eşittir demektir.',g:'Eşit kollu terazide iki kefe dengedeyse kütleler eşittir.'},
+cisim:{k:[['Yüz','Cismin düz ya da eğri yüzeyi'],['Ayrıt','İki yüzün birleştiği kenar'],['Köşe','Ayrıtların birleştiği nokta']],ex:['Konserve kutusu hangi cisme benzer?',['Altında ve üstünde daire var','Yan yüzü eğri','Yatırınca yuvarlanır','Silindir']],d:'Kare bir şekildir, küp ise yer kaplayan bir cisimdir.',g:'Zar, top, kutu ve külah gibi eşyalar geometrik cisimlere benzer.'},
+sekil:{k:[['Kenar','Şekli oluşturan doğru parçası'],['Köşe','İki kenarın birleştiği yer']],ex:['6 kenarlı şeklin adını bulalım.',['Kenarları sayalım: 6','Köşeleri sayalım: 6','6 kenarlı şekle altıgen denir','Bal peteğinin gözleri buna örnektir']],d:'Bir şekli döndürmek adını değiştirmez. Yan duran kare yine karedir.',g:'Trafik levhalarında üçgen ve sekizgen, petekte altıgen görürüz.'},
+ciz:{k:[['Noktalı kâğıt','Çizimi kolaylaştıran eşit aralıklı noktalar']],ex:['Noktalı kâğıda dikdörtgen çizelim.',['Bir köşe noktası seç','5 aralık sağa git ve birleştir','3 aralık aşağı, sonra 5 aralık sola git','Başladığın noktaya dön']],d:'Kenarlar açık kalırsa şekil tamamlanmış olmaz.',g:'Kroki, plan ve desen çizerken şekillerden yararlanırız.'},
+cevre:{k:[['Çevre','Kenar uzunluklarının toplamı']],ex:['Kenarları 7 cm ve 4 cm olan dikdörtgenin çevresi kaçtır?',['4 kenarı var: 7, 4, 7, 4','7 + 4 = 11','11 + 11 = 22','Çevre 22 cm']],d:'Yalnız iki kenarı toplamak yetmez; bütün kenarlar toplanır.',g:'Bahçeye çit, fotoğrafa çerçeve alırken çevreyi hesaplarız.'},
+sivi:{k:[['Litre (L)','Sıvı ölçme birimi']],ex:['6 yarım litrelik şişe kaç litre su alır?',['2 yarım litre 1 litredir','6 şişeyi ikişerli grupla','3 grup oluşur','3 litre']],d:'Uzun kap her zaman daha çok sıvı almaz; genişliği de önemlidir.',g:'Süt, su ve meyve suyu alırken şişedeki litre bilgisine bakarız.'},
+simdog:{k:[['Simetri doğrusu','Şekli iki eş parçaya ayırıp katlanınca çakıştıran çizgi']],ex:['Dikdörtgenin kaç simetri doğrusu vardır?',['Dikey katla: yarılar çakışır','Yatay katla: yarılar çakışır','Köşegenden katla: çakışmaz','2 simetri doğrusu']],d:'Bir çizgi şekli iki eş parçaya ayırsa da katlayınca çakışmıyorsa simetri doğrusu değildir.',g:'Kelebek kanatları, bina cepheleri ve bazı harfler simetriktir.'},
+simtam:{k:[['Simetriği','Simetri doğrusunun diğer yanındaki eşi']],ex:['Aynadaki eşini çizelim.',['Bir köşe seç','Doğruya kaç kare uzakta, say','Karşı tarafta aynı sayıda kare git','Bütün köşeleri işaretleyip birleştir']],d:'Şekli yana kaydırma; aynadaki gibi ters çevir.',g:'Desen işlerken ve kâğıt kesme sanatında yarıyı yapıp eşini tamamlarız.'},
+simolus:{k:[['Simetrik şekil','Katlanınca iki yarısı çakışan şekil']],ex:['Kâğıttan simetrik kalp yapalım.',['Kâğıdı ikiye katla','Kat yerine yarım kalp çiz','Çizgiden dikkatlice kes','Aç: iki yarısı eş bir kalp']],d:'Makası dikkatli kullan ve bir büyükten yardım iste.',g:'Kilim motiflerinde ve süslemelerde simetrik desenler vardır.'},
+veri:{k:[['Veri','Toplanan bilgi'],['Sıklık tablosu','Her cevaptan kaç tane olduğunu gösteren tablo']],ex:['Sınıfta en sevilen meyveyi bulalım.',['Soru sor: En sevdiğin meyve hangisi?','Cevapları çeteleyle say','Grafiğe aktar','En uzun sütuna bakıp karar ver']],d:'Grafiğin adı ve sıraların neyi gösterdiği yazılmalıdır.',g:'Sınıf gezisi yerini ya da kütüphaneye alınacak kitapları veriyle seçebiliriz.'}};
+
+/* anlatım sayfaları: kelimeler → kurallar → örnek → dikkat → günlük hayat → sıra sende → özet */
+function lessonPages(t){const x=E[t.id];return[
+ {h:'Önce kelimeleri tanıyalım',x:'Bu konuda şu sözcükleri kullanacağız.',v:`<dl class="words">${x.k.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`,say:x.k.map(k=>k.join(': ')).join('. ')},
+ ...t.L.map(([h,x2,v])=>({h,x:x2,v})),
+ {h:'Birlikte çözelim',x:x.ex[0],steps:x.ex[1]},
+ {h:'Dikkat, bu hataya düşme!',x:x.d,v:'<div class="big">🚧</div>',cls:'warn'},
+ {h:'Günlük hayatta',x:x.g,v:'<div class="big">🏠 🏫 🛒</div>'},
+ {h:'Sıra sende',x:'Puan yok, acele yok. Öğrendiğini dene.',try:true},
+ {h:'Aklında kalsın',x:'Bu konunun en önemli noktaları:',v:`<ul class="summary">${t.L.map(l=>`<li><b>${l[0]}</b></li>`).join('')}<li>${x.d}</li></ul>`}];}
+
+'use strict';
+/* Elle yapılan görevler. lab(el,opt) -> {ask, check():bool, answer} */
+const $h=(el,h)=>{el.innerHTML=h;return el;};
+function stepper(el,label,items,onChange){const v=items.map(()=>0);const d=document.createElement('div');d.className='steppers';items.forEach((it,i)=>{const b=document.createElement('div');b.className='stp';b.innerHTML=`<b>${it[0]}</b><div><button type="button" aria-label="${it[0]} azalt">−</button><output>0</output><button type="button" aria-label="${it[0]} artır">+</button></div>`;const [m,p]=b.querySelectorAll('button'),o=b.querySelector('output');const set=x=>{v[i]=Math.max(0,Math.min(it[1],x));o.textContent=v[i];onChange(v);};m.onclick=()=>set(v[i]-1);p.onclick=()=>set(v[i]+1);d.appendChild(b);});el.appendChild(d);return v;}
+function live(el){const d=document.createElement('div');d.className='live';el.appendChild(d);return d;}
+const LABS={
+blocks(el,o){let n=R(105,890),ask=`Bloklarla ${n} sayısını oluştur. (“${oku(n)}”)`;if(o.sum){const a=R(120,450),b=R(105,400);n=a+b;ask=`${a} + ${b} toplamını bloklarla göster.`;}const s=live(el);const v=stepper(el,'',[['Yüzlük',9],['Onluk',9],['Birlik',9]],v=>s.innerHTML=blocks(v[0]*100+v[1]*10+v[2])||'');return{ask,answer:n,check:()=>v[0]*100+v[1]*10+v[2]===n};},
+line(el){const base=R(1,8)*100,n=base+R(1,9)*10+R(1,9),k=P([10,100]),t=Math.round(n/k)*k,lo=Math.floor(n/k)*k,st=k/10;let sel=null;$h(el,`<div class="nline">${Array.from({length:11},(_,i)=>`<button type="button" data-v="${lo+i*st}">${lo+i*st===Math.round(n/st)*st?'🐢':''}<span>${lo+i*st}</span></button>`).join('')}</div>`);el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=+b.dataset.v;});return{ask:`Kaplumbağa ${n} sayısına yakın duruyor. ${n}, en yakın ${k===10?'onluğa':'yüzlüğe'} yuvarlanırsa nereye gider? Dokun.`,answer:t,check:()=>sel===t};},
+hop(el){const k=R(3,9),h=R(3,8),s=live(el);let p=0;const draw=()=>s.innerHTML=`<div class="big">🐸 ${p}</div><div class="trail">${Array.from({length:p/k},(_,i)=>(i+1)*k).join(' → ')}</div>`;draw();const d=document.createElement('div');d.className='row';d.innerHTML=`<button type="button" class="btn">+${k} zıpla</button><button type="button" class="btn ghost">Geri al</button>`;el.appendChild(d);const [a,b]=d.querySelectorAll('button');a.onclick=()=>{p+=k;draw();};b.onclick=()=>{p=Math.max(0,p-k);draw();};return{ask:`Kurbağa ${k}’er zıplıyor. Onu ${k*h} sayısına götür.`,answer:k*h,check:()=>p===k*h};},
+bins(el){const nums=Array.from({length:8},()=>R(10,999)),m={};$h(el,`<p class="hint">Sayıya dokundukça kutusu değişir: tek → çift.</p><div class="row wrap">${nums.map((n,i)=>`<button type="button" class="chip" data-i="${i}">${n}<small>?</small></button>`).join('')}</div>`);el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const i=b.dataset.i;m[i]=m[i]===1?0:1;b.querySelector('small').textContent=m[i]?'tek':'çift';b.dataset.s=m[i];});return{ask:'Her sayıyı tek ya da çift olarak işaretle.',answer:nums.map(n=>n+(n%2?' tek':' çift')).join(', '),check:()=>nums.every((n,i)=>m[i]===n%2)};},
+frac(el,o){const q=P(o.qs),p=o.multi?R(1,q-1):1,on=new Set(),s=live(el);const draw=()=>{let h='';for(let i=0;i<q;i++){const a=i/q*2*Math.PI-Math.PI/2,c=(i+1)/q*2*Math.PI-Math.PI/2;h+=`<path data-i="${i}" tabindex="0" role="button" aria-label="${i+1}. parça" d="M80 80L${80+74*Math.cos(a)} ${80+74*Math.sin(a)}A74 74 0 0 1 ${80+74*Math.cos(c)} ${80+74*Math.sin(c)}Z" fill="${on.has(i)?'#FF6B57':'#FFF3D0'}" stroke="#15324A" stroke-width="3"/>`;}s.innerHTML=svg(160,160,h,'tap');s.querySelectorAll('path').forEach(x=>x.onclick=x.onkeydown=e=>{if(e.key&&e.key!=='Enter')return;const i=+x.dataset.i;on.has(i)?on.delete(i):on.add(i);draw();});};draw();return{ask:`Pizzanın ${p}/${q} kadarını boya.`,answer:`${p} parça`,check:()=>on.size===p};},
+clock(el){const h=R(1,12),m=R(0,11)*5;let H=12,M=0;const s=live(el);const draw=()=>s.innerHTML=clock(H,M);draw();const d=document.createElement('div');d.className='row wrap';d.innerHTML='<button type="button" class="btn">Akrep +1 saat</button><button type="button" class="btn">Yelkovan +5 dk</button>';el.appendChild(d);const [a,b]=d.querySelectorAll('button');a.onclick=()=>{H=H%12+1;draw();};b.onclick=()=>{M=(M+5)%60;draw();};return{ask:`Saati ${dk(h,m)} yap.`,answer:dk(h,m),check:()=>H===h&&M===m};},
+fill(el,o){const t=R(2,o.max/o.steps[0]-1)*o.steps[0];let v=0;const s=live(el);const draw=()=>s.innerHTML=`<div class="tank"><i style="height:${Math.min(100,v/o.max*100)}%"></i></div><div class="big">${v} ${o.unit}</div>`;draw();const d=document.createElement('div');d.className='row wrap';d.innerHTML=o.steps.map(x=>`<button type="button" class="btn" data-x="${x}">+${x} ${o.unit}</button>`).join('')+'<button type="button" class="btn ghost" data-x="0">Boşalt</button>';el.appendChild(d);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=+b.dataset.x;v=x?v+x:0;draw();});const L=o.unit==='mL'?`${t/1000} litre`.replace('.',','):`${t/1000} kg`.replace('.',',');return{ask:`${o.label}: tam ${L} olsun.`,answer:t+' '+o.unit,check:()=>v===t};},
+money(el){const t=R(13,189);let v=0;const s=live(el);const draw=()=>s.innerHTML=`<div class="big">👛 ${v} TL</div>`;draw();const d=document.createElement('div');d.className='row wrap';d.innerHTML=[1,5,10,20,50,100].map(x=>`<button type="button" class="money ${x>1?'note':''}" data-x="${x}">${x} TL</button>`).join('')+'<button type="button" class="btn ghost" data-x="0">Cüzdanı boşalt</button>';el.appendChild(d);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=+b.dataset.x;v=x?v+x:0;draw();});return{ask:`Market: ürün ${t} TL. Cüzdana tam bu kadar para koy.`,answer:t+' TL',check:()=>v===t};},
+array(el){const a=R(2,6),b=R(2,9),s=live(el);const v=stepper(el,'',[['Sıra',10],['Her sırada',10]],v=>s.innerHTML=`<div class="arr">${Array.from({length:v[0]},()=>`<div>${'🌱'.repeat(v[1])||'&nbsp;'}</div>`).join('')}</div>`);return{ask:`Bahçeye ${a} sıra, her sırada ${b} fide dik. (${a} × ${b})`,answer:a*b,check:()=>v[0]===a&&v[1]===b};},
+share(el){const k=R(2,5),e=R(2,6),n=k*e,c=Array(k).fill(0),s=live(el);let left=n;const draw=()=>{s.innerHTML=`<div class="big">Kalan kurabiye: ${left}</div><div class="row wrap">${c.map((x,i)=>`<button type="button" class="plate" data-i="${i}">${'🍪'.repeat(x)||'boş'}<small>${i+1}. tabak</small></button>`).join('')}</div>`;s.querySelectorAll('.plate').forEach(b=>b.onclick=()=>{if(left){c[+b.dataset.i]++;left--;draw();}});};draw();const r=document.createElement('button');r.type='button';r.className='btn ghost';r.textContent='Baştan dağıt';r.onclick=()=>{c.fill(0);left=n;draw();};el.appendChild(r);return{ask:`${n} kurabiyeyi ${k} tabağa eşit paylaştır. Tabağa dokundukça kurabiye gider.`,answer:`her tabakta ${e}`,check:()=>!left&&c.every(x=>x===e)};},
+machine(el){const x=R(2,9),a=R(2,5),b=R(1,20),t=x*a+b;$h(el,`<div class="machine"><span>${x}</span><em>×${a}</em><em>+${b}</em><input inputmode="numeric" aria-label="Sonuç"></div>`);return{ask:'Sayı makinesi: Giren sayı sırayla işlemlerden geçiyor. Ne çıkar?',answer:t,check:()=>+el.querySelector('input').value===t};},
+detective(el){const p=problem();let op='';$h(el,`<p class="story">${p.t}</p><p><b>1.</b> İşlemi seç</p><div class="row">${['+','−','×','÷'].map(x=>`<button type="button" class="chip">${x}</button>`).join('')}</div><p><b>2.</b> Sonucu yaz</p><input class="ans" inputmode="numeric" aria-label="Sonuç">`);el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');op=b.textContent;});return{ask:'Problem dedektifi: ipuçlarını bul.',answer:`${p.s} = ${p.a}`,check:()=>op===p.op&&+el.querySelector('input').value===p.a};},
+story(el){const a=R(3,6),b=R(4,9),parts=[`Bahçede ${a} sepet vardır.`,`Her sepette ${b} elma bulunur.`,`Sepetlerde toplam kaç elma vardır?`],pick=[];$h(el,`<ol class="built"></ol><div class="col">${SH(parts).map(t=>`<button type="button" class="chip wide">${t}</button>`).join('')}</div><input class="ans" inputmode="numeric" aria-label="Cevap" placeholder="Cevap">`);const ol=el.querySelector('ol');el.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{pick.push(x.textContent);x.disabled=true;ol.innerHTML+=`<li>${x.textContent}</li>`;});return{ask:'Cümleleri sırayla dokunarak problemi kur, sonra çöz.',answer:`${parts.join(' ')} → ${a*b}`,check:()=>pick.join()===parts.join()&&+el.querySelector('input').value===a*b};},
+balance(el){const a=R(5,20),b=R(5,20),c=R(2,a+b-2),t=a+b-c;let v=0;const s=live(el);const draw=()=>{const d=Math.max(-10,Math.min(10,c+v-a-b));s.innerHTML=svg(300,130,`<g transform="rotate(${d} 150 40)"><path d="M40 40h220" stroke="#15324A" stroke-width="6"/><rect x="10" y="40" width="80" height="34" rx="8" fill="#FFC94A"/><text x="50" y="62" text-anchor="middle" font-size="15">${a} + ${b}</text><rect x="210" y="40" width="80" height="34" rx="8" fill="#8FD3DA"/><text x="250" y="62" text-anchor="middle" font-size="15">${c} + ${v}</text></g><path d="M150 40L125 125h50z" fill="#15324A"/>`);};draw();const d=document.createElement('div');d.className='row wrap';d.innerHTML=[-1,1,5,10].map(x=>`<button type="button" class="btn" data-x="${x}">${x>0?'+':''}${x}</button>`).join('');el.appendChild(d);d.querySelectorAll('button').forEach(q=>q.onclick=()=>{v=Math.max(0,v+ +q.dataset.x);draw();});return{ask:'Sağ kefeye ağırlık ekleyip teraziyi dengele.',answer:t,check:()=>v===t};},
+sort(el){const items=SH(OBJ).slice(0,4);$h(el,`<div class="col">${items.map((o,i)=>`<label class="pair"><span>${o[0]}</span><select data-i="${i}"><option value="">Cisim seç</option>${SN.map(s=>`<option>${s}</option>`).join('')}</select></label>`).join('')}</div>`);return{ask:'Her nesneyi benzediği cisimle eşleştir.',answer:items.map(o=>o.join(' → ')).join(', '),check:()=>[...el.querySelectorAll('select')].every((s,i)=>s.value===items[i][1])};},
+geo(el){const n=P([3,4,5,6]);let pts=[];const s=live(el);const draw=()=>{let h=pts.length?`<polygon points="${pts.map(p=>p.map(x=>x*40+20)).join(' ')}" fill="#FFC94A88" stroke="#15324A" stroke-width="3"/>`:'';for(let y=0;y<6;y++)for(let x=0;x<6;x++)h+=`<circle data-p="${x},${y}" cx="${x*40+20}" cy="${y*40+20}" r="13" fill="transparent"/><circle pointer-events="none" cx="${x*40+20}" cy="${y*40+20}" r="${pts.some(p=>p[0]===x&&p[1]===y)?7:4}" fill="#15324A"/>`;s.innerHTML=svg(240,240,h,'tap');s.querySelectorAll('[data-p]').forEach(c=>c.onclick=()=>{const p=c.dataset.p.split(',').map(Number);if(!pts.some(q=>q+''===p+''))pts.push(p);draw();});};draw();const r=document.createElement('button');r.type='button';r.className='btn ghost';r.textContent='Silip yeniden çiz';r.onclick=()=>{pts=[];draw();};el.appendChild(r);
+ const cr=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+ const valid=()=>{const L=pts.length;if(L!==n)return false;for(let i=0;i<L;i++)if(!cr(pts[i],pts[(i+1)%L],pts[(i+2)%L]))return false;for(let i=0;i<L;i++)for(let j=i+2;j<L;j++){if(i===0&&j===L-1)continue;const a=pts[i],b=pts[i+1],c=pts[j],d=pts[(j+1)%L];if(cr(a,b,c)*cr(a,b,d)<=0&&cr(c,d,a)*cr(c,d,b)<=0)return false;}return true;};
+ return{ask:`Noktalara sırayla dokunarak bir ${GN[n]} çiz.`,answer:`${n} köşeli, kenarları kesişmeyen şekil`,check:valid};},
+peri(el){const t=2*R(4,12),s=live(el);const v=stepper(el,'',[['Genişlik',11],['Yükseklik',8]],v=>s.innerHTML=v[0]&&v[1]?rect(v[0],v[1]):'');return{ask:`Çevresi ${t} cm olan bir dikdörtgen (ya da kare) yap.`,answer:`genişlik + yükseklik = ${t/2}`,check:()=>v[0]>0&&v[1]>0&&2*(v[0]+v[1])===t};},
+mirror(el,o){const W=o.hard?8:6,H=6,left=new Set(),on=new Set(),vert=!o.v;while(left.size<(o.hard?8:5))left.add(R(0,H-1)*W+R(0,W/2-1));const want=new Set([...left].map(i=>{const r=Math.floor(i/W),c=i%W;return r*W+(W-1-c);}));$h(el,`<div class="mirror" style="grid-template-columns:repeat(${W},1fr)">${Array.from({length:W*H},(_,i)=>{const c=i%W;return`<button type="button" data-i="${i}" class="${left.has(i)?'fix':''} ${c===W/2?'axis':''}" ${c<W/2?'disabled':''} aria-label="kare ${i+1}"></button>`;}).join('')}</div>`);el.querySelectorAll('button:not([disabled])').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.classList.toggle('on');});return{ask:'Kırmızı çizgi simetri doğrusu. Sağ tarafa soldaki desenin aynadaki görüntüsünü boya.',answer:`${want.size} kare, çizgiye aynı uzaklıkta`,check:()=>on.size===want.size&&[...want].every(x=>on.has(x))};},
+chart(el){const F=['Kedi','Kuş','Balık','Köpek'],v=F.map(()=>R(1,8)),s=live(el);const tally=n=>'卌 '.repeat(n/5|0)+'|'.repeat(n%5);let cur=[0,0,0,0];const draw=()=>s.innerHTML=`<div class="bars">${F.map((f,i)=>`<div><i style="height:${cur[i]*14}px"></i><b>${f}</b></div>`).join('')}</div>`;el.insertAdjacentHTML('afterbegin',`<table class="pg">${F.map((f,i)=>`<tr><th>${f}</th><td>${tally(v[i])}</td></tr>`).join('')}</table>`);el.appendChild(s);draw();const r=stepper(el,'',F.map(f=>[f,10]),x=>{cur=x;draw();});return{ask:'Çetele tablosuna bakıp sütun grafiğini oluştur.',answer:F.map((f,i)=>f+' '+v[i]).join(', '),check:()=>r.every((x,i)=>x===v[i])};}
+};
+
+'use strict';
+const CFG=window.AYARLAR||{};
+const DEMO=!(CFG.firebase&&CFG.firebase.apiKey);
+const mem={};
+const LS={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):mem[k]||null;}catch(e){return mem[k]||null;}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const DEFAULT_OPEN={oku:true};
+const demoStore={
+ db(){return LS.get('mm_db')||{students:{},locks:{...DEFAULT_OPEN},code:''};},
+ save(d){LS.set('mm_db',d);},
+ async init(){},
+ async signIn(email){return{uid:email.toLowerCase(),email:email.toLowerCase()};},
+ async signOut(){},
+ async load(uid){return this.db().students[uid]||null;},
+ async saveStudent(uid,data){const d=this.db();d.students[uid]=data;this.save(d);},
+ async list(){return Object.entries(this.db().students).map(([uid,s])=>({uid,...s}));},
+ async board(){return this.list();},
+ watchLocks(cb){cb(this.db().locks);const h=e=>{if(e.key==='mm_db')cb(this.db().locks);};addEventListener('storage',h);return()=>removeEventListener('storage',h);},
+ async setLocks(l){const d=this.db();d.locks=l;this.save(d);},
+ async remove(uid){const d=this.db();delete d.students[uid];this.save(d);},
+ async setCode(){}, async getCode(){return'';}
+};
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Bağlantı kurulamadı. İnternetini kontrol et.'));document.head.appendChild(s);});
+const fbStore={
+ async init(){const v='https://www.gstatic.com/firebasejs/10.12.2/firebase-';await script(v+'app-compat.js');await script(v+'auth-compat.js');await script(v+'firestore-compat.js');const ad=CFG.firebase.authDomain;
+  /* yönlendirme, site ile authDomain aynı adresteyken sorunsuz çalışır */
+  if(location.hostname===ad.replace('.firebaseapp.com','.web.app')&&location.hostname!==ad){location.replace('https://'+ad+location.pathname);await new Promise(()=>{});}
+  firebase.initializeApp(CFG.firebase);this.au=firebase.auth();this.fs=firebase.firestore();},
+ wrap:u=>u?{uid:u.uid,email:(u.email||'').toLowerCase()}:null,
+ async signIn(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  if(location.host===CFG.firebase.authDomain){await this.au.signInWithRedirect(p);return null;}
+  const r=await this.au.signInWithPopup(p);return this.wrap(r.user);},
+ /* Google'dan dönünce ya da sayfa yenilenince açık oturumu bulur */
+ async current(){await this.au.getRedirectResult();return new Promise(ok=>{const off=this.au.onAuthStateChanged(u=>{off();ok(this.wrap(u));});});},
+ async signOut(){await this.au.signOut();},
+ async load(uid){const d=await this.fs.doc('ogrenciler/'+uid).get();return d.exists?d.data():null;},
+ async saveStudent(uid,data){const b=this.fs.batch();b.set(this.fs.doc('ogrenciler/'+uid),JSON.parse(JSON.stringify(data)));b.set(this.fs.doc('liderlik/'+uid),{name:data.name,xp:data.xp,avatar:data.avatar});await b.commit();},
+ async list(){const q=await this.fs.collection('ogrenciler').get();return q.docs.map(d=>({uid:d.id,...d.data()}));},
+ async board(){const q=await this.fs.collection('liderlik').orderBy('xp','desc').limit(30).get();return q.docs.map(d=>({uid:d.id,...d.data()}));},
+ watchLocks(cb){return this.fs.doc('sinif/kilitler').onSnapshot(d=>cb(d.exists?d.data().open||{}:{}),()=>cb({}));},
+ async setLocks(open){await this.fs.doc('sinif/kilitler').set({open});},
+ async remove(uid){await this.fs.doc('ogrenciler/'+uid).delete();await this.fs.doc('liderlik/'+uid).delete();},
+ async setCode(kod){await this.fs.doc('sinif/gizli').set({kod});},
+ async getCode(){const d=await this.fs.doc('sinif/gizli').get();return d.exists?d.data().kod:'';}
+};
+const store=DEMO?demoStore:fbStore;
+
+'use strict';
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user=null,me=null,isTeacher=false,locks={},stack=[],unwatch=null,timers=[],sound=LS.get('mm_sound')!==false;
+const AVATARS=['🦊','🐼','🦁','🐯','🐨','🐸','🦉','🐙','🦄','🐬','🐝','🐢'];
+const fresh=(name,avatar,email,kod)=>({name,avatar,email,kod:kod||'',xp:0,correct:0,total:0,fast:0,maxCombo:0,best:{},stat:{},badges:[],mistakes:[],fixed:0,days:[],today:{d:'',xp:0},labs:0,perfect:0,plays:{}});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+const topic=id=>T.find(t=>t.id===id);
+const level=xp=>Math.floor(Math.sqrt(xp/60))+1;
+const lvlXp=l=>60*(l-1)*(l-1);
+const RANKS=['Miço','Tayfa','Dümenci','Gözcü','Harita Ustası','Kaptan','Amiral','Efsane Kaşif'];
+const rank=xp=>RANKS[Math.min(RANKS.length-1,Math.floor((level(xp)-1)/2))];
+const isOpen=id=>isTeacher||!!locks[id];
+const bossCount=m=>T.filter(t=>(m.best[t.id]||{}).boss>=80).length;
+const playedCount=m=>Object.keys(m.best).length;
+function streak(m){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(m.days.includes(k))n++;else if(k!==today())break;d.setDate(d.getDate()-1);if(n>400)break;}return n;}
+const themeDone=(m,th)=>T.filter(t=>t.th===th).every(t=>(m.best[t.id]||{}).boss>=80);
+const BADGES=[
+['ilk','🌱','İlk adım','İlk doğru cevabını ver',m=>m.correct>=1],
+['c50','🎯','Keskin nişancı','50 doğru cevap',m=>m.correct>=50],
+['c250','🏹','Soru avcısı','250 doğru cevap',m=>m.correct>=250],
+['hiz','⚡','Şimşek','20 soruyu çok hızlı doğru cevapla',m=>m.fast>=20],
+['seri','🔥','Alev serisi','Art arda 10 doğru',m=>m.maxCombo>=10],
+['tam','💯','Hatasız tur','Bir turu hiç yanlışsız bitir',m=>m.perfect>=1],
+['lab','🔬','Mucit','10 atölye görevini başar',m=>m.labs>=10],
+['fix','🩹','Hata tamircisi','Hata defterinden 5 soru düzelt',m=>m.fixed>=5],
+['gun','📆','Üç gün üst üste','3 gün arka arkaya çalış',m=>streak(m)>=3],
+['gez','🧭','Gezgin','8 farklı konuda çalış',m=>playedCount(m)>=8],
+['boss','⚓','İlk kaptanlık','Bir Kaptan Sınavını geç',m=>bossCount(m)>=1],
+['xp','💎','Hazine sandığı','2000 XP topla',m=>m.xp>=2000],
+...THEMES.map(th=>[th.id,'🏝️',th.name+' fatihi','Adadaki bütün Kaptan Sınavlarını geç',m=>themeDone(m,th.id)])];
+/* ---- ses, kutlama ---- */
+let ac=null;
+function beep(seq){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();seq.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;const t=ac.currentTime+i*.09;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2);});}catch(e){}}
+const good=()=>beep([660,880]),bad=()=>beep([220,180]),fanfare=()=>beep([523,659,784,1047]);
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${P(['#FF6B57','#FFC94A','#2E9E6B','#2F7DD1','#C94A8C'])};animation-delay:${Math.random()*.6}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}}
+function toast(msg){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}
+/* ---- yumurtadan çıkan dost ---- */
+function pet(xp){const s=Math.min(4,Math.floor((level(xp)-1)/2));const egg='<path d="M50 10C28 10 18 45 18 62a32 30 0 0 0 64 0C82 45 72 10 50 10z" fill="#FFF3D0" stroke="#15324A" stroke-width="3"/><circle cx="38" cy="40" r="6" fill="#FF6B57"/><circle cx="62" cy="62" r="8" fill="#8FD3DA"/>';
+ const body=`<ellipse cx="50" cy="60" rx="30" ry="28" fill="#FFC94A" stroke="#15324A" stroke-width="3"/><circle cx="40" cy="50" r="7" fill="#fff"/><circle cx="60" cy="50" r="7" fill="#fff"/><circle cx="41" cy="51" r="3.5" fill="#15324A"/><circle cx="59" cy="51" r="3.5" fill="#15324A"/><path d="M44 60h12l-6 9z" fill="#FF6B57"/><path d="M22 62q-14 4-10 16M78 62q14 4 10 16M40 88v7M60 88v7" stroke="#15324A" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ const hat='<path d="M26 34q24-26 48 0z" fill="#15324A"/><circle cx="50" cy="26" r="4" fill="#fff"/>',crown='<path d="M32 34l2-22 9 11 7-17 7 17 9-11 2 22z" fill="#FF6B57" stroke="#15324A" stroke-width="2"/>';
+ return svg(100,100,s===0?egg:s===1?egg+'<path d="M20 55l12-8 10 10 10-12 10 11 10-9 9 7" fill="none" stroke="#15324A" stroke-width="3"/>':body+(s===3?hat:s===4?crown:''),'pet');}
+/* ---- gezinme ---- */
+function go(view,arg){stack.push([view,arg]);render();scrollTo(0,0);}
+function back(){if(stack.length>1){stack.pop();render();}else logout();}
+function replace(view,arg){stack[stack.length-1]=[view,arg];render();scrollTo(0,0);}
+async function logout(){stopTimers();await save();try{sessionStorage.removeItem('mm_role');}catch(e){}try{await store.signOut();}catch(e){}if(unwatch)unwatch();unwatch=null;user=me=null;isTeacher=false;stack=[['login']];render();}
+function stopTimers(){timers.forEach(clearInterval);timers=[];}
+async function save(){if(!me||isTeacher||!user)return;try{await store.saveStudent(user.uid,me);}catch(e){console.warn(e);toast('Puanın kaydedilemedi. İnternetini kontrol et.');}}
+function render(){stopTimers();const[v,a]=stack[stack.length-1];app.innerHTML='';app.dataset.view=v;
+ if(v!=='login')app.insertAdjacentHTML('beforeend',`<header class="bar"><button type="button" class="btn ghost" id="back">← Geri</button><div class="who">${me?`<span class="av">${me.avatar}</span><span><b>${esc(me.name)}</b><small>${isTeacher?'Öğretmen':`${rank(me.xp)} · ${me.xp} XP`}</small></span>`:''}</div><button type="button" class="btn ghost" id="snd" aria-label="Sesi aç veya kapat">${sound?'🔊':'🔇'}</button><button type="button" class="btn out" id="out">Çıkış yap</button></header>`);
+ const main=document.createElement('main');app.appendChild(main);VIEWS[v](main,a);
+ const q=id=>document.getElementById(id);if(q('back')){q('back').onclick=back;q('out').onclick=logout;q('snd').onclick=()=>{sound=!sound;LS.set('mm_sound',sound);q('snd').textContent=sound?'🔊':'🔇';};}}
+const on=(el,sel,fn)=>el.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+function watch(){if(unwatch)unwatch();unwatch=store.watchLocks(l=>{locks=l||{};const v=(stack[stack.length-1]||[])[0];if(v==='map')render();});}
+
+const fail=e=>{console.warn(e);stack=[['login','Giriş yapılamadı: '+(e.message||e)]];render();};
+async function enter(teacher){try{isTeacher=teacher;
+ if(teacher){if(!DEMO&&!(CFG.ogretmenler||[]).map(x=>x.toLowerCase()).includes(user.email)){await store.signOut();user=null;isTeacher=false;stack=[['login','Bu Gmail adresi öğretmen listesinde yok.']];render();return;}me=fresh('Öğretmenim','🧑‍🏫',user.email);watch();stack=[['teacher','kilit']];render();return;}
+ const d=await store.load(user.uid);watch();if(d){me=Object.assign(fresh(d.name,d.avatar,d.email),d);stack=[['map','t1']];}else stack=[['login'],['name']];render();
+}catch(e){fail(e);}}
+function lessonView(body,t,a){const pages=lessonPages(t),pg=pages[a.step],last=a.step===pages.length-1;
+ body.innerHTML=`<nav class="dotsnav" aria-label="Anlatım sayfaları">${pages.map((p,i)=>`<button type="button" data-p="${i}" class="${i===a.step?'on':i<a.step?'seen':''}" aria-label="${i+1}. sayfa: ${p.h}"></button>`).join('')}</nav><article class="card lesson ${pg.cls||''}"><h3>${pg.h}</h3><p>${pg.x}</p><div class="visual">${pg.v||''}</div><div class="pager"><button type="button" class="btn ghost" id="prev" ${a.step?'':'disabled'}>Önceki</button><span>${a.step+1}/${pages.length}</span><button type="button" class="btn" id="next">${last?'Etkinlikler':'Sonraki'}</button></div></article>`;
+ const box=body.querySelector('.visual'),turn=n=>{a.step=n;render();};
+ if(pg.steps){let n=0;box.innerHTML='<ol class="steps"></ol><button type="button" class="btn">İlk adımı göster</button>';const b=box.querySelector('button');b.onclick=()=>{box.querySelector('ol').insertAdjacentHTML('beforeend',`<li>${pg.steps[n++]}</li>`);if(n===pg.steps.length)b.remove();else b.textContent='Sonraki adım';};}
+ if(pg.try){const ask=()=>{const q=t.g();box.innerHTML=`<div class="tryq"><p class="q">${esc(q.q)}</p>${q.v?`<div class="visual">${q.v}</div>`:''}<div class="opts">${q.o.map(o=>`<button type="button" class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="hintline" role="status"></p></div>`;
+   on(box,'.opt',b=>{const line=box.querySelector('.hintline');if(b.dataset.v!==q.a){b.classList.add('wrong');b.disabled=true;line.textContent='Bir daha düşün, yapabilirsin.';return;}b.classList.add('right');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);line.innerHTML=`Doğru! ${esc(q.e||'')} <button type="button" class="btn">Bir soru daha</button>`;line.querySelector('button').onclick=ask;good();});};ask();}
+ on(body,'[data-p]',b=>turn(+b.dataset.p));body.querySelector('#prev').onclick=()=>turn(a.step-1);body.querySelector('#next').onclick=()=>{if(last){a.tab='oyna';turn(0);}else turn(a.step+1);};}
+const VIEWS={
+login(m,msg){const G='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff"/><path d="M3 6l9 7 9-7" fill="none" stroke="#c5221f" stroke-width="2.5"/></svg>';
+ m.innerHTML=`<div class="hero"><h1>Matematik Adaları</h1><p>3. sınıf hazine yolculuğu</p>${pet(0)}</div>
+ <div class="card narrow"><button type="button" class="btn big-btn gmail" id="st">${G} Gmail ile giriş</button><button type="button" class="btn ghost" id="te">Öğretmen girişi (Gmail ile)</button><p class="err" role="alert" id="er"></p><div id="demo" hidden><p class="note">Google'ın giriş sayfasına yönlendirme, kurulum tamamlanınca açılır (KURULUM.txt). O zamana kadar şifresiz deneme girişini kullanabilirsin.</p><label for="em">Gmail adresin</label><input id="em" type="email" placeholder="adin@gmail.com" autocomplete="email"><button type="button" class="btn" id="go">Deneme olarak devam et</button></div></div>`;
+ const er=m.querySelector('#er');er.textContent=msg||'';
+ const click=async teacher=>{er.textContent='';
+  if(DEMO){if(teacher){user=await store.signIn('ogretmen@gmail.com');await enter(true);}else{m.querySelector('#demo').hidden=false;m.querySelector('#em').focus();}return;}
+  try{sessionStorage.setItem('mm_role',teacher?'ogretmen':'ogrenci');}catch(e){}
+  try{user=await store.signIn();if(user)await enter(teacher);}catch(e){fail(e);}};
+ m.querySelector('#st').onclick=()=>click(false);m.querySelector('#te').onclick=()=>click(true);
+ m.querySelector('#go').onclick=async()=>{const email=m.querySelector('#em').value.trim();if(!/^[^@\s]+@gmail\.com$/i.test(email)){er.textContent='Lütfen @gmail.com ile biten bir adres yaz.';return;}user=await store.signIn(email);await enter(false);};},
+name(m){let av=AVATARS[0];m.innerHTML=`<div class="card narrow"><h2>Seni tanıyalım</h2><label for="nm">Adın ve soyadının ilk harfi</label><input id="nm" maxlength="20" placeholder="Örnek: Defne K.">${DEMO?'':'<label for="kd">Sınıf kodu (öğretmenin söyleyecek)</label><input id="kd" maxlength="20">'}<p>Bir yol arkadaşı simgesi seç</p><div class="row wrap">${AVATARS.map((a,i)=>`<button type="button" class="chip emo ${i?'':'on'}">${a}</button>`).join('')}</div><button type="button" class="btn big-btn" id="ok">Yolculuğa başla</button><p class="err" role="alert" id="er"></p></div>`;
+ on(m,'.emo',b=>{m.querySelectorAll('.emo').forEach(x=>x.classList.remove('on'));b.classList.add('on');av=b.textContent;});
+ m.querySelector('#ok').onclick=async()=>{const n=m.querySelector('#nm').value.trim(),er=m.querySelector('#er');if(n.length<2){er.textContent='Adını en az 2 harfle yaz.';return;}const data=fresh(n,av,user.email,DEMO?'':m.querySelector('#kd').value.trim());try{await store.saveStudent(user.uid,data);}catch(e){er.textContent='Kaydedilemedi. Sınıf kodunu kontrol et.';return;}me=data;stack=[['map','t1']];render();};},
+map(m,th){const t=THEMES.find(x=>x.id===th),list=T.filter(x=>x.th===th),l=level(me.xp),p=Math.round((me.xp-lvlXp(l))/(lvlXp(l+1)-lvlXp(l))*100),tx=me.today.d===today()?me.today.xp:0;
+ m.innerHTML=`<section class="status">${pet(me.xp)}<div class="grow"><b>Seviye ${l}</b><div class="meter"><i style="width:${p}%"></i></div><small>Sonraki seviyeye ${lvlXp(l+1)-me.xp} XP</small><small>Günlük görev: ${Math.min(tx,100)}/100 XP ${tx>=100?'✅':''} · 🔥 ${streak(me)} gün</small></div></section>
+ <nav class="row wrap"><button type="button" class="btn" data-go="badges">🏅 Rozetlerim</button><button type="button" class="btn" data-go="board">🏆 Sıralama</button><button type="button" class="btn" data-go="mist">📕 Hata defteri (${me.mistakes.length})</button></nav>
+ <div class="tabs" role="tablist">${THEMES.map(x=>`<button type="button" role="tab" aria-selected="${x.id===th}" data-th="${x.id}" style="--c:${x.color}">${x.icon}<span>${x.name}</span></button>`).join('')}</div>
+ <div class="sea" style="--c:${t.color}"><h2>${t.name}</h2><ol class="route">${list.map((x,i)=>{const b=me.best[x.id]||{},v=Object.values(b),open=isOpen(x.id),stars=v.length?(b.boss>=80?3:Math.max(...v)>=70?2:1):0;return`<li style="--x:${[0,34,62,34][i%4]}%"><button type="button" class="stop ${open?'':'locked'}" data-t="${x.id}"><span class="ico">${open?x.icon:'🔒'}</span><span><b>${x.name}</b><small>${open?'★'.repeat(stars)+'☆'.repeat(3-stars):'Öğretmenin açacak'}</small></span></button></li>`;}).join('')}</ol></div>`;
+ on(m,'[data-th]',b=>replace('map',b.dataset.th));on(m,'[data-go]',b=>go(b.dataset.go));
+ on(m,'[data-t]',b=>{if(!isOpen(b.dataset.t)){toast('Bu konu kilitli. Öğretmenin açınca girebilirsin.');return;}go('topic',{id:b.dataset.t,tab:'ogren',step:0});});},
+topic(m,a){const t=topic(a.id);if(!isOpen(a.id)){m.innerHTML='<div class="card">🔒 Öğretmenin bu konuyu kilitledi.</div>';return;}
+ m.innerHTML=`<h2>${t.icon} ${t.name}</h2><div class="tabs two"><button type="button" role="tab" aria-selected="${a.tab==='ogren'}" data-tab="ogren">📖 Konu anlatımı</button><button type="button" role="tab" aria-selected="${a.tab==='oyna'}" data-tab="oyna">🎮 Etkinlikler</button></div><div id="body"></div>`;
+ on(m,'[data-tab]',b=>{a.tab=b.dataset.tab;render();});const body=m.querySelector('#body');
+ if(a.tab==='ogren')lessonView(body,t,a);
+ else{const b=me.best[t.id]||{};body.innerHTML=`<div class="games">${gamesFor(t).map(g=>`<button type="button" class="game ${g}" data-g="${g}"><span>${MODES[g][0]}</span><b>${MODES[g][1]}</b><small>${MODES[g][2]}</small><em>${b[g]!=null?'En iyi: %'+b[g]:'Henüz denemedin'}</em>${isTeacher?'':`<i class="rate">${xpRate(t.id,g).rate===1?'Tam XP':'XP %'+xpRate(t.id,g).rate*100}</i>`}</button>`).join('')}</div>`;on(body,'[data-g]',x=>go('play',{id:t.id,mode:x.dataset.g}));}},
+play(m,a){PLAY[a.mode](m,a.id?topic(a.id):null,a.mode);},
+result(m,r){const s=r.n?Math.round(r.ok/r.n*100):0;m.innerHTML=`<div class="card narrow center">${pet(me.xp)}<h2>${r.title||(s>=90?'Muhteşem!':s>=70?'Çok iyi!':s>=50?'Güzel gidiyorsun':'Biraz daha çalışalım')}</h2><div class="stars">${'★'.repeat(s>=90?3:s>=70?2:s>=50?1:0).padEnd(3,'☆')}</div><p>${r.ok} / ${r.n} doğru</p><p class="big">+${r.xp} XP</p>${r.record?`<p>📈 Kendi rekorunu geçtin! +${r.record} XP bunun içinde.</p>`:''}${r.rate<1?`<p><small>Bu etkinliği tekrar ettiğin için cevap puanları %${r.rate*100} sayıldı. Tam XP için başka bir etkinlik dene ya da yarın yine gel.</small></p>`:''}<button type="button" class="btn big-btn" id="again">Yeniden oyna</button></div>`;m.querySelector('#again').onclick=()=>{stack.pop();go('play',r.again);};},
+badges(m){const n=BADGES.filter(b=>me.badges.includes(b[0])).length;m.innerHTML=`<h2>Rozetlerim (${n}/${BADGES.length})</h2><div class="games">${BADGES.map(b=>`<div class="badge ${me.badges.includes(b[0])?'got':''}"><span>${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></div>`).join('')}</div>${bossCount(me)?'<button type="button" class="btn" id="cert">📜 Başarı belgem</button>':'<p>Bir Kaptan Sınavını geçince başarı belgen açılır.</p>'}`;const c=m.querySelector('#cert');if(c)c.onclick=()=>go('cert',me);},
+cert(m,s){m.innerHTML=`<div class="cert"><h2>Başarı Belgesi</h2><p class="big">${esc(s.name)}</p><p>Matematik Adaları yolculuğunda <b>${bossCount(s)}</b> konunun Kaptan Sınavını geçti ve <b>${s.xp} XP</b> topladı. “${rank(s.xp)}” unvanını kazandı.</p><p>${new Date().toLocaleDateString('tr-TR')}</p><p>Öğretmen: ____________</p></div><button type="button" class="btn" id="pr">🖨️ Yazdır</button>`;m.querySelector('#pr').onclick=()=>print();},
+board(m){m.innerHTML='<h2>Sıralama</h2><div class="card">Yükleniyor…</div>';store.board().then(l=>{l.sort((a,b)=>b.xp-a.xp);m.lastChild.innerHTML=l.length?`<table class="list">${l.map((s,i)=>`<tr class="${s.uid===user.uid?'mine':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(s.avatar)} ${esc(s.name)}</td><td>${+s.xp} XP</td></tr>`).join('')}</table>`:'Henüz kimse puan almadı. İlk sen ol.';}).catch(()=>m.lastChild.textContent='Sıralama yüklenemedi.');},
+mist(m){if(!me.mistakes.length){m.innerHTML='<div class="card narrow center"><h2>Hata defterin boş</h2><p>Yanlış yaptığın sorular burada birikir. Geri dönüp yeni bir etkinlik oynayabilirsin.</p></div>';return;}quiz(m,null,'mist',me.mistakes.slice(0,10).map(x=>({...x})));},
+teacher(m,tab){m.innerHTML=`<h2>Öğretmen paneli</h2><div class="tabs three">${[['kilit','🔐 Konu kilitleri'],['ogr','👩‍🎓 Öğrenciler'],['ayar','⚙️ Ayarlar']].map(x=>`<button type="button" role="tab" aria-selected="${x[0]===tab}" data-tab="${x[0]}">${x[1]}</button>`).join('')}</div><div id="body"></div>`;on(m,'[data-tab]',b=>replace('teacher',b.dataset.tab));const body=m.querySelector('#body');
+ if(tab==='kilit'){const draw=()=>{body.innerHTML=`<div class="row wrap"><button type="button" class="btn" data-all="1">Hepsini aç</button><button type="button" class="btn ghost" data-all="0">Hepsini kilitle</button></div>`+THEMES.map(th=>`<section class="card"><div class="row"><h3 class="grow">${th.icon} ${th.name}</h3><button type="button" class="btn ghost" data-th="${th.id}" data-v="1">Adayı aç</button><button type="button" class="btn ghost" data-th="${th.id}" data-v="0">Kilitle</button></div>${T.filter(t=>t.th===th.id).map(t=>`<div class="pair"><button type="button" class="link" data-see="${t.id}">${t.icon} ${t.name}</button><button type="button" role="switch" aria-checked="${!!locks[t.id]}" class="sw" data-id="${t.id}">${locks[t.id]?'Açık':'Kilitli'}</button></div>`).join('')}</section>`).join('');
+   const set=async(ids,v)=>{const n={...locks};ids.forEach(i=>v?n[i]=true:delete n[i]);try{await store.setLocks(n);locks=n;draw();}catch(e){toast('Kaydedilemedi. Öğretmen yetkisini ve interneti kontrol et.');}};
+   on(body,'.sw',b=>set([b.dataset.id],!locks[b.dataset.id]));on(body,'[data-th]',b=>set(T.filter(t=>t.th===b.dataset.th).map(t=>t.id),+b.dataset.v));on(body,'[data-all]',b=>set(T.map(t=>t.id),+b.dataset.all));on(body,'[data-see]',b=>go('topic',{id:b.dataset.see,tab:'ogren',step:0}));};
+  if(DEMO){locks=demoStore.db().locks;draw();}else{body.textContent='Yükleniyor…';fbStore.fs.doc('sinif/kilitler').get().then(d=>{locks=d.exists?d.data().open||{}:{};draw();}).catch(()=>body.textContent='Kilitler yüklenemedi.');}}
+ if(tab==='ogr'){body.textContent='Yükleniyor…';store.list().then(l=>{l.sort((a,b)=>b.xp-a.xp);if(!l.length){body.innerHTML='<div class="card">Henüz öğrenci yok. Öğrenciler Gmail ile girince burada görünür.</div>';return;}
+   body.innerHTML=`<div class="card scroll"><table class="list"><tr><th>Öğrenci</th><th>XP</th><th>Doğru</th><th>Sınav</th><th></th></tr>${l.map((s,i)=>`<tr><td>${esc(s.avatar)} <button type="button" class="link" data-s="${i}">${esc(s.name)}</button><br><small>${esc(s.email)}</small></td><td>${+s.xp}</td><td>%${s.total?Math.round(s.correct/s.total*100):0}</td><td>${bossCount(s)}</td><td><button type="button" class="link" data-del="${i}">Sil</button></td></tr>`).join('')}</table></div><button type="button" class="btn" id="csv">⬇️ Tabloyu indir (CSV)</button>`;
+   on(body,'[data-s]',b=>go('student',l[+b.dataset.s]));on(body,'[data-del]',async b=>{if(b.dataset.sure){await store.remove(l[+b.dataset.del].uid);render();}else{b.dataset.sure=1;b.textContent='Emin misin?';}});
+   body.querySelector('#csv').onclick=()=>{const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const rows=[['Ad','Gmail','XP','Doğru','Toplam','Geçilen sınav'],...l.map(s=>[s.name,s.email,s.xp,s.correct,s.total,bossCount(s)])];const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv'}));const x=document.createElement('a');x.href=u;x.download='sinif-raporu.csv';x.click();URL.revokeObjectURL(u);};}).catch(()=>body.textContent='Liste yüklenemedi.');}
+ if(tab==='ayar'){if(DEMO)body.innerHTML='<div class="card">Deneme modundasın. Kilitler ve öğrenciler yalnız bu cihazda saklanır. Sınıfça kullanmak için KURULUM dosyasındaki adımları izle.</div>';else{body.innerHTML='<div class="card"><label for="kd">Sınıf kodu (yeni öğrenci kaydında sorulur)</label><input id="kd" maxlength="20"><button type="button" class="btn" id="ks">Kodu kaydet</button></div>';store.getCode().then(k=>body.querySelector('#kd').value=k);body.querySelector('#ks').onclick=()=>store.setCode(body.querySelector('#kd').value.trim()).then(()=>toast('Sınıf kodu kaydedildi.')).catch(()=>toast('Kaydedilemedi.'));}}},
+student(m,s){const rows=T.filter(t=>s.stat&&s.stat[t.id]).map(t=>{const[c,n]=s.stat[t.id];return{t,p:Math.round(c/n*100),n};}).sort((a,b)=>a.p-b.p);m.innerHTML=`<h2>${esc(s.avatar)} ${esc(s.name)}</h2><p>${+s.xp} XP, seviye ${level(s.xp)}, ${(s.badges||[]).length} rozet. En çok desteğe ihtiyaç duyduğu konu en üstte.</p><div class="card">${rows.length?rows.map(r=>`<div class="pair"><span>${r.t.icon} ${r.t.name}<small> (${r.n} soru)</small></span><span class="meter w"><i style="width:${r.p}%;background:${r.p<50?'#FF6B57':r.p<75?'#FFC94A':'#2E9E6B'}"></i></span><b>%${r.p}</b></div>`).join(''):'Henüz soru çözmedi.'}</div><button type="button" class="btn" id="cert">📜 Belge oluştur</button>`;m.querySelector('#cert').onclick=()=>go('cert',s);}
+};
+
+'use strict';
+const MODES={test:['📝','Test','10 soru, 4 seçenek'],balon:['🎈','Balon patlat','Doğru balonu yakala'],dy:['⚡','Doğru mu, yanlış mı?','Hızlı karar ver'],yaz:['⌨️','Cevabı yaz','Seçenek yok, sen bul'],es:['🔗','Eşleştir','Soruyu cevabıyla buluştur'],sira:['🪜','Sırala','Doğru sırayla dokun'],lab:['🔬','Atölye','Elinle yap, keşfet'],boss:['⚓','Kaptan Sınavı','15 soru, 3 can, %80 ile geç']};
+const sample=(t,n,filter)=>{const out=[],seen=new Set();for(let i=0;i<600&&out.length<n;i++){const q=t.g();const k=q.q+q.a+(q.v||'');if(!seen.has(k)&&(!filter||filter(q))){seen.add(k);out.push(q);}}return out;};
+const short=q=>!q.v&&q.q.length<=70&&!q.q.includes('\n');
+function pairs(t){const out=[],a=new Set(),qs=new Set();for(let i=0;i<500&&out.length<6;i++){const q=t.g();if(short(q)&&!a.has(q.a)&&!qs.has(q.q)&&!/Hangi|▢ {2}/.test(q.q)){a.add(q.a);qs.add(q.q);out.push(q);}}return out;}
+const cache={};
+function gamesFor(t){if(!cache[t.id]){const g=['test','balon','dy'];if(sample(t,6,q=>q.num).length>=4)g.push('yaz');if(pairs(t).length>=4)g.push('es');if(t.ord)g.push('sira');if(t.lab)g.push('lab');g.push('boss');cache[t.id]=g;}return cache[t.id];}
+/* aynı etkinlik tekrarlandıkça XP azalır ama hiç sıfırlanmaz; ertesi gün tazelenir.
+   Daha önce %90 ve üstü yapılmış etkinlik yeni günde %60'tan başlar. */
+const STEPS=[1,.6,.4,.25];
+function xpRate(tid,mode){const p=(me.plays||{})[tid+'_'+mode],b=((me.best[tid]||{})[mode])||0;const n=p&&p.d===today()?p.n:(b>=90?1:0);return{n,rate:STEPS[Math.min(n,STEPS.length-1)]};}
+/* tur, ilk cevapta sayılır: yarıda çıkıp yeniden girmek puanı tazelemez */
+function startRound(S){if(S.rate!=null)return;const r=xpRate(S.tid,S.mode);S.rate=r.rate;me.plays=me.plays||{};me.plays[S.tid+'_'+S.mode]={d:today(),n:r.n+1};}
+/* her cevapta puan: 10 + hız (0-10) + seri (0-5) */
+function award(S,t,ok,secs,limit){startRound(S);S.n++;if(t){me.stat[t.id]=me.stat[t.id]||[0,0];me.stat[t.id][1]++;}me.total++;
+ if(!ok){S.combo=0;bad();return 0;}
+ const speed=Math.max(0,Math.min(10,Math.round(12*(1-secs/limit))));S.combo++;S.ok++;me.correct++;if(t)me.stat[t.id][0]++;if(speed>=8)me.fast++;me.maxCombo=Math.max(me.maxCombo,S.combo);
+ const x=Math.max(1,Math.round((10+speed+Math.min(5,S.combo-1))*S.rate));gain(S,x);good();return x;}
+function gain(S,x){S.xp+=x;const before=level(me.xp);me.xp+=x;const d=today();if(me.today.d!==d)me.today={d,xp:0};me.today.xp+=x;if(!me.days.includes(d))me.days.push(d);if(level(me.xp)>before){toast(`Seviye ${level(me.xp)}! Yeni unvanın: ${rank(me.xp)}`);fanfare();}checkBadges();}
+function checkBadges(){BADGES.forEach(b=>{if(!me.badges.includes(b[0])&&b[4](me)){me.badges.push(b[0]);setTimeout(()=>{toast(`${b[1]} Yeni rozet: ${b[2]}`);fanfare();confetti();},300);}});}
+function finish(S,t,mode,title){const pct=S.n?Math.round(S.ok/S.n*100):0;let record=0;if(t){me.best[t.id]=me.best[t.id]||{};const prev=me.best[t.id][mode];if(prev!=null&&S.n>=4&&pct>prev){record=Math.round((pct-prev)/2);gain(S,record);}me.best[t.id][mode]=Math.max(me.best[t.id][mode]||0,pct);}
+ if(S.n>=4&&S.ok===S.n)me.perfect++;checkBadges();if(pct>=70){confetti();fanfare();}save();replace('result',{ok:S.ok,n:S.n,xp:S.xp,record,rate:S.rate,title,again:{id:t&&t.id,mode}});if(mode==='mist')stack[stack.length-1][1].again={mode:'mist'};}
+const newS=(t,mode)=>({n:0,ok:0,xp:0,combo:0,tid:t?t.id:'hata',mode});
+const hud=(i,n,S,extra='')=>`<div class="hud"><span>Soru ${i+1}/${n}</span><span class="meter w"><i style="width:${i/n*100}%"></i></span>${extra}<span>🔥 ${S.combo}</span><b>+${S.xp} XP</b></div>`;
+function feedback(box,ok,q,x,next){const d=document.createElement('div');d.className='fb '+(ok?'yes':'no');d.setAttribute('role','status');d.innerHTML=`<b>${ok?`Doğru! +${x} XP`:'Cevap: '+esc(q.a)}</b><span>${esc(q.e||'')}</span><button type="button" class="btn">Devam</button>`;box.appendChild(d);const b=d.querySelector('button');b.onclick=next;b.focus({preventScroll:true});d.scrollIntoView({block:'nearest'});}
+function track(t,q,ok,fromMist){const same=x=>x.q===q.q&&x.a===q.a&&x.v===q.v;if(!ok&&!fromMist){if(!me.mistakes.some(same)){me.mistakes.unshift({...q,tid:t.id});me.mistakes=me.mistakes.slice(0,30);}}if(ok&&fromMist){me.mistakes=me.mistakes.filter(x=>!same(x));me.fixed++;}}
+function quiz(m,t,mode,qs){const S=newS(t,mode);let i=0,lives=3;
+ const show=()=>{stopTimers();if(i>=qs.length||(mode==='boss'&&!lives)){if(mode==='boss'){const passed=lives&&S.ok/qs.length>=.8;S.n=qs.length;finish(S,t,mode,passed?'Sınavı geçtin, Kaptan!':'Bu sefer olmadı, tekrar dene');}else finish(S,t,mode);return;}
+  const q=qs[i],tq=t||topic(q.tid),kind=mode==='boss'?(i%3===2&&q.num?'yaz':'test'):mode==='mist'?'test':mode;
+  let claim=null;if(kind==='dy'){claim=Math.random()<.5?q.a:P(q.o.filter(x=>x!==q.a));}
+  const limit=(kind==='dy'?14:kind==='yaz'?30:22)+(q.q.length>60?18:0);
+  m.innerHTML=hud(i,qs.length,S,mode==='boss'?`<span aria-label="${lives} can">${'❤️'.repeat(lives)}${'🤍'.repeat(3-lives)}</span>`:'')+`<div class="card qa"><div class="speed" title="Hızlı cevap daha çok XP"><i style="animation-duration:${limit}s"></i></div><p class="q">${esc(q.q)}</p>${q.v?`<div class="visual">${q.v}</div>`:''}<div id="ans"></div></div>`;
+  const box=m.querySelector('#ans'),start=Date.now();let done=false;
+  const answer=(ok,el)=>{if(done)return;done=true;const x=award(S,tq,ok,(Date.now()-start)/1000,limit);track(tq,q,ok,mode==='mist');if(!ok&&mode==='boss')lives--;m.querySelector('.speed').remove();box.querySelectorAll('button,input').forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.classList.add('right');});if(el&&!ok)el.classList.add('wrong');save();feedback(box,ok,q,x,()=>{i++;show();});};
+  if(kind==='yaz'){box.innerHTML='<form class="row center"><input class="ans" inputmode="numeric" autocomplete="off" aria-label="Cevabın"><button class="btn">Kontrol et</button></form>';const inp=box.querySelector('input');inp.focus();box.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp.value.trim())answer(inp.value.trim()===q.a);};}
+  else if(kind==='dy'){box.innerHTML=`<p class="claim">Cevap: <b>${esc(claim)}</b></p><div class="opts"><button type="button" class="opt" data-y="1">👍 Doğru</button><button type="button" class="opt" data-y="0">👎 Yanlış</button></div>`;on(box,'.opt',b=>answer((claim===q.a)===(b.dataset.y==='1'),b));}
+  else{box.innerHTML=`<div class="opts ${kind==='balon'?'balloons':''}">${q.o.map((o,k)=>`<button type="button" class="opt" data-v="${esc(o)}" style="--d:${k*.4}s">${esc(o)}</button>`).join('')}</div>`;on(box,'.opt',b=>answer(b.dataset.v===q.a,b));}
+ };show();}
+const PLAY={
+test:(m,t)=>quiz(m,t,'test',sample(t,10)),
+balon:(m,t)=>quiz(m,t,'balon',sample(t,10,q=>q.o.every(o=>o.length<=16))),
+dy:(m,t)=>quiz(m,t,'dy',sample(t,12)),
+yaz:(m,t)=>quiz(m,t,'yaz',sample(t,10,q=>q.num)),
+boss:(m,t)=>quiz(m,t,'boss',sample(t,15)),
+mist:m=>quiz(m,null,'mist',me.mistakes.slice(0,10)),
+es(m,t){const S=newS(t,'es'),p=pairs(t);let sel=null,left=p.length,start=Date.now();
+ m.innerHTML=`<p>Önce bir soruya, sonra cevabına dokun.</p><div class="match"><div>${SH(p.map((q,i)=>[q,i])).map(([q,i])=>`<button type="button" class="opt l" data-i="${i}">${esc(q.q)}</button>`).join('')}</div><div>${SH(p.map((q,i)=>[q,i])).map(([q,i])=>`<button type="button" class="opt r" data-i="${i}">${esc(q.a)}</button>`).join('')}</div></div>`;
+ on(m,'.l',b=>{m.querySelectorAll('.l').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=b;});
+ on(m,'.r',b=>{if(!sel){toast('Önce soldan bir soru seç.');return;}const ok=b.dataset.i===sel.dataset.i;award(S,t,ok,(Date.now()-start)/1000,20);start=Date.now();if(ok){[b,sel].forEach(x=>{x.disabled=true;x.classList.remove('on');x.classList.add('right');});sel=null;if(!--left)finish(S,t,'es');}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);}});},
+sira(m,t){const S=newS(t,'sira');let r=0;const show=()=>{if(r>=3){finish(S,t,'sira');return;}const o=t.ord();let k=0,start=Date.now();
+  m.innerHTML=hud(r,3,S)+`<div class="card qa"><p class="q">${o.t}</p><ol class="built row wrap"></ol><div class="opts">${SH(o.items.map(String)).map(x=>`<button type="button" class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
+  on(m,'.opt',b=>{const ok=b.dataset.v===String(o.items[k]);award(S,t,ok,(Date.now()-start)/1000,12);start=Date.now();if(ok){b.disabled=true;b.classList.add('right');m.querySelector('.built').insertAdjacentHTML('beforeend',`<li>${esc(b.dataset.v)}</li>`);if(++k===o.items.length){r++;setTimeout(()=>{if(m.isConnected&&app.dataset.view==='play')show();},900);}}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);}});};show();},
+lab(m,t){const S=newS(t,'lab');let r=0;const N_=5;const show=()=>{if(r>=N_){finish(S,t,'lab');return;}m.innerHTML=hud(r,N_,S)+'<div class="card qa"><p class="q"></p><div class="work"></div><div class="row center"><button type="button" class="btn big-btn" id="chk">Kontrol et</button></div><div id="res"></div></div>';
+  const task=LABS[t.lab.k](m.querySelector('.work'),t.lab),start=Date.now();let tries=0;m.querySelector('.q').textContent=task.ask;
+  m.querySelector('#chk').onclick=function(){const ok=task.check();if(!ok&&!tries++){toast('Henüz olmadı. Bir kez daha dene.');bad();return;}this.disabled=true;const x=award(S,t,ok,(Date.now()-start)/1000,60);if(ok)me.labs++;checkBadges();save();feedback(m.querySelector('#res'),ok,{a:String(task.answer),e:''},x,()=>{r++;show();});};};show();}
+};
+/* yanlışlar ekranı ile aynı görünüm için */
+store.init().then(async()=>{stack=[['login']];render();
+ if(DEMO)return;try{user=await store.current();let role='';try{role=sessionStorage.getItem('mm_role');}catch(e){}if(user&&role)await enter(role==='ogretmen');}catch(e){fail(e);}}).catch(e=>{app.innerHTML=`<div class="card narrow">${esc(e.message)}</div>`;});
+
+</script></body></html>
